@@ -1,1 +1,2 @@
-console.log("Executed!");
+import dotenv from  'dotenv';
+dotenv.config();
