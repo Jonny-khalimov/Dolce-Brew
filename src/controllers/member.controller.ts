@@ -27,4 +27,4 @@ memberController.getSignup = (req:Request, res:Response) => {
    }
 };
 
-export default memberController;
+// For React
