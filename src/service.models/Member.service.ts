@@ -39,9 +39,8 @@ const result = await this.memberModel.create(input);
         if(!isMatch){
         throw new Errors(HttpCode.UNAUTHORIZED, Message.WRONG_PASSWORD);
         }
-        const result = await this.memberModel .findById(member._id).exec();
-        console.log("result", result);
-        return result;
+        return await this.memberModel .findById(member._id).exec();
+        
     }
 
 } 
