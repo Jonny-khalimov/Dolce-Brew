@@ -27,4 +27,21 @@ adminController.getSignup = (req:Request, res:Response) => {
    }
 };
 
+adminController.processLogin = (req:Request, res:Response) => {
+   try{
+     res.send(" Post Done");
+   }catch(err){
+    console.log("Error on processLogin", err);
+   }
+}
+
+adminController.processSignup = (req:Request, res:Response) => {
+   try{
+    console.log("processSignup")
+     res.send(" Done ");
+   }catch(err){
+    console.log("Error on processSignup", err);
+   }
+}
+
 export default adminController;
