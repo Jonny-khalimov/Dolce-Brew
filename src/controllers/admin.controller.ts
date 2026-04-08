@@ -1,5 +1,8 @@
 import {Request,Response} from "express";
 import { T } from "../libs/types/common";
+import MemberService from "../service.models/Member.service";
+import { MemberInput } from "../libs/types/member";
+import { MemberType } from "../libs/enums/member.enum";
 
 
 const adminController: T = {};
@@ -35,12 +38,18 @@ adminController.processLogin = (req:Request, res:Response) => {
    }
 }
 
-adminController.processSignup = (req:Request, res:Response) => {
+adminController.processSignup =  async (req:Request, res:Response) => {
    try{
-    console.log("processSignup")
-     res.send(" Done ");
+    console.log("body", req.body);
+    const newmember:MemberInput = req.body;
+    newmember.memberType = MemberType.ADMIN;
+
+    const memberService = new MemberService();
+    const result = await memberService.processSignup(newmember);
+     res.send(result);
    }catch(err){
     console.log("Error on processSignup", err);
+    res.send(err);
    }
 }
 
