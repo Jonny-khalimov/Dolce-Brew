@@ -33,6 +33,7 @@ adminController.getSignup = (req:Request, res:Response) => {
 adminController.processLogin = async (req:Request, res:Response) => {
    try{
     console.log("processLogin");
+    console.log("body", req.body);
     const input: LoginInput = req.body;
 
     const memberService = new MemberService();
@@ -48,6 +49,7 @@ adminController.processLogin = async (req:Request, res:Response) => {
 
 adminController.processSignup =  async (req:Request, res:Response) => {
    try{
+    console.log("processSignup");
     console.log("body", req.body);
     const newmember:MemberInput = req.body;
     newmember.memberType = MemberType.ADMIN;
