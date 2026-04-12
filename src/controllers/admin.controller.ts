@@ -4,6 +4,7 @@ import MemberService from "../service.models/Member.service";
 import { LoginInput, MemberInput } from "../libs/types/member";
 import { MemberType } from "../libs/enums/member.enum";
 
+const memberService = new MemberService();
 
 const adminController: T = {};
 adminController.goHome = (req:Request, res:Response) => {
@@ -36,8 +37,8 @@ adminController.processLogin = async (req:Request, res:Response) => {
     console.log("body", req.body);
     const input: LoginInput = req.body;
 
-    const memberService = new MemberService();
     const result = await memberService.processLogin(input);
+    //TODO SESSIONS AUTHENTICATION
    
     res.send(result);
 
@@ -54,8 +55,8 @@ adminController.processSignup =  async (req:Request, res:Response) => {
     const newmember:MemberInput = req.body;
     newmember.memberType = MemberType.ADMIN;
 
-    const memberService = new MemberService();
     const result = await memberService.processSignup(newmember);
+    //TODO SESSIONS AUTHENTICATION
      res.send(result);
    }catch(err){
     console.log("Error on processSignup", err);

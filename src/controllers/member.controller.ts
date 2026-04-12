@@ -1,30 +1,45 @@
-import {Request,Response} from "express";
+import e, {Request,Response} from "express";
 import { T } from "../libs/types/common";
+import { LoginInput, Member, MemberInput } from "../libs/types/member";
+import MemberService from "../service.models/Member.service";
+import { MemberType } from "../libs/enums/member.enum";
+import Errors from "../libs/error";
 
+const  memberService = new MemberService()
 
 const memberController: T = {};
-memberController.goHome = (req:Request, res:Response) => {
-   try{
-     res.send(" Home page");
-   }catch(err){
-    console.log("Error on goHome", err);
-   }
-};
-
-memberController.getLogin = (req:Request, res:Response) => {
-   try{
-     res.send(" Login page");
-   }catch(err){
-    console.log("Error on getLogin", err);
-   }
-};
-
-memberController.getSignup = (req:Request, res:Response) => {
-   try{
-     res.send(" Signup page");
-   }catch(err){
-    console.log("Error on getSignup", err);
-   }
-};
-
 // For React
+
+memberController.signup =  async (req:Request, res:Response) => {
+   try{
+    console.log("signup");
+    const input:MemberInput = req.body,
+     result:Member = await memberService.signup(input);
+     //TODO TOKENS
+   
+     res.json({member:result});
+   }catch(err){
+    console.log("Error on signup", err);
+    if(err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standard.code).json(Errors.standard);
+   }
+}
+
+memberController.login = async (req:Request, res:Response) => {
+   try{
+    console.log("login");
+    const input: LoginInput = req.body,
+      result:Member = await memberService.login(input);
+      //TODO TOKENS
+   
+    res.json({member:result});
+
+   }catch(err){
+    console.log("Error on login", err);
+    if(err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standard.code).json(Errors.standard);
+   }
+}
+
+export default memberController;
+
