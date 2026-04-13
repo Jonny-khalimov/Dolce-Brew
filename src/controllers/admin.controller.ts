@@ -9,27 +9,29 @@ const memberService = new MemberService();
 const adminController: T = {};
 adminController.goHome = (req:Request, res:Response) => {
    try{
-     res.send(" Home page");
+     res.render("home");
    }catch(err){
     console.log("Error on goHome", err);
    }
 };
 
+adminController.getSignup = (req:Request, res:Response) => {
+   try{
+     res.render("signup");
+   }catch(err){
+    console.log("Error on getSignup", err);
+   }
+};
+
 adminController.getLogin = (req:Request, res:Response) => {
    try{
-     res.send(" Login page");
+     res.render("login");
    }catch(err){
     console.log("Error on getLogin", err);
    }
 };
 
-adminController.getSignup = (req:Request, res:Response) => {
-   try{
-     res.send(" Signup page");
-   }catch(err){
-    console.log("Error on getSignup", err);
-   }
-};
+
 
 adminController.processLogin = async (req:Request, res:Response) => {
    try{
