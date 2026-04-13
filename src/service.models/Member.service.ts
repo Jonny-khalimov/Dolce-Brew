@@ -12,10 +12,10 @@ class MemberService {
     }
     /** SPA **/
     public async signup(input: MemberInput): Promise<Member> {
-        
+
         const salt = await bcrypt.genSalt();
         input.memberPassword = await bcrypt.hash(input.memberPassword, salt);
-        
+
 
         try {
             const result = await this.memberModel.create(input);
@@ -23,7 +23,7 @@ class MemberService {
             return result.toJSON();
 
         } catch (error) {
-            console.log("Error, model:signup",error);
+            console.log("Error, model:signup", error);
             throw new Errors(HttpCode.BAD_REQUEST, Message.USED_NICK_PHONE);
         }
     }
@@ -43,7 +43,7 @@ class MemberService {
             member.memberPassword
         );
 
-       
+
         if (!isMatch) {
             throw new Errors(HttpCode.UNAUTHORIZED, Message.WRONG_PASSWORD);
         }
@@ -57,10 +57,10 @@ class MemberService {
             .findOne({ memberType: MemberType.ADMIN })
             .exec();
         if (exist) throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
-        
+
         const salt = await bcrypt.genSalt();
         input.memberPassword = await bcrypt.hash(input.memberPassword, salt);
-        
+
 
         try {
             const result = await this.memberModel.create(input);
@@ -86,7 +86,7 @@ class MemberService {
             member.memberPassword
         );
 
-       
+
         if (!isMatch) {
             throw new Errors(HttpCode.UNAUTHORIZED, Message.WRONG_PASSWORD);
         }
