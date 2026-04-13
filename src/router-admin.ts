@@ -1,6 +1,7 @@
 import express from "express";
 const routerAdmin = express.Router();
 import adminController from "./controllers/admin.controller";
+import productController from "./controllers/product.controller";
 
 /** Admin**/
 routerAdmin.get("/", adminController.goHome);
@@ -20,6 +21,10 @@ routerAdmin
 routerAdmin.get("/check-me", adminController.checkAuthSession);
 
 /** Product**/
+routerAdmin
+.get("/product/all",productController.getAllProducts)
+.post("/create/product",productController.createNewProduct)
+.post("/product/:id",productController.updateChosenProduct);
 /** User**/
 
 export default routerAdmin;

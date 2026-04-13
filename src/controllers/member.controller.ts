@@ -1,8 +1,7 @@
-import e, {Request,Response} from "express";
+import  {Request,Response} from "express";
 import { T } from "../libs/types/common";
 import { LoginInput, Member, MemberInput } from "../libs/types/member";
 import MemberService from "../service.models/Member.service";
-import { MemberType } from "../libs/enums/member.enum";
 import Errors from "../libs/error";
 
 const  memberService = new MemberService()
