@@ -13,6 +13,12 @@ routerAdmin
 .get("/signup", adminController.getSignup)
 .post("/signup", adminController.processSignup);
 
+routerAdmin
+.get("/logout", adminController.processLogout);
+
+// for test
+routerAdmin.get("/check-me", adminController.checkAuthSession);
+
 /** Product**/
 /** User**/
 

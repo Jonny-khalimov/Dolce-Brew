@@ -25,7 +25,7 @@ app.use(morgan(MORGAN_FORMAT))
 app.use(
     session({
         secret:String (process.env.SESSION_SECRET),
-        cookie: {maxAge:1000*3600*3}, //3hrs 
+        cookie: {maxAge:1000*3600*6}, //3hrs 
         store:store,
         resave:false,
         saveUninitialized:true
