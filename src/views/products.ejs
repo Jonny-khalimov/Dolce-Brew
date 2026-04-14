@@ -2,6 +2,10 @@
 
 <body>
     <div>PRODUCT PAGE</div>
+
+    <% products.map((value,key) => { %>
+        <p><%= value.productName %> -  <%= value.productSize %> - <%= value.productPrice %></p>
+    <%} ) %>
 </body>
 
 <%- include('includes/footer') %>
