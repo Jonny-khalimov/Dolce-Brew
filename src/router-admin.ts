@@ -41,6 +41,8 @@ routerAdmin
 );
     
 /** User**/
-routerAdmin.get("/user/all",adminController.verifyAdmin, adminController.getUsers)
+routerAdmin
+.get("/user/all",adminController.verifyAdmin, adminController.getUsers)
+.post("/edit/user",adminController.verifyAdmin,adminController.updateChosenUser)
 
 export default routerAdmin;

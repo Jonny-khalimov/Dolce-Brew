@@ -97,12 +97,15 @@ adminController.getUsers =  async (req: Request, res: Response) => {
    }
 };
 
-adminController.updateChosenUser = (req: Request, res: Response) => {
+adminController.updateChosenUser = async (req: Request, res: Response) => {
    try {
-      res.render("updateChosenUser");
+      console.log("updateChosenUser");
+      const result = await memberService.updateChosenUser(req.body);
+      res.status(HttpCode.OK).json({data:result});
    } catch (err) {
       console.log("Error on updateChosenUser", err);
-      
+      if(err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standard.code).json(Errors.standard);
    }
 };
 
