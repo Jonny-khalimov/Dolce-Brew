@@ -1,7 +1,8 @@
 import Errors, { Message } from "../libs/error";
-import { Product, ProductInput } from "../libs/types/product";
+import { Product, ProductInput, ProductUpdateInput } from "../libs/types/product";
 import ProductModel from "../schema.models/Product.model";
 import { HttpCode } from "../libs/error";
+import { shapeIntoMongooseObjectId } from "../libs/config";
 
 class ProductService {
     private readonly productModel;
@@ -21,7 +22,17 @@ class ProductService {
             throw new Errors(HttpCode.BAD_REQUEST,Message.CREATE_FAILED);
         }
     }
+    
+    public async updateChosenProduct(id:string,input:ProductUpdateInput):Promise<Product> {
+       id = shapeIntoMongooseObjectId(id);
+       const result = await this.productModel.findOneAndUpdate
+        ({_id:id}, input, {new:true})
+        .exec();
+       if(!result) throw new Errors(HttpCode.NOT_MODIFIED, Message.UPDATE_FAILED);
+       return result;
+       
 
+    }
 }
 
 export default ProductService;

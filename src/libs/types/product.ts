@@ -28,3 +28,17 @@ export interface ProductInput {
     productViews?:Number;
 }
 
+export interface ProductUpdateInput {
+    _id:ObjectId;
+    productStatus?:ProductStatus;
+    productCollection?:ProductCollection;
+    productName?:String;
+    productPrice?:Number;
+    productLeftCount?:Number;
+    productSize?:ProductSize;
+    productVolume?:ProductVolume;
+    productDesc?:String;
+    productImages?:String[];
+    productViews?:Number;
+}
+
