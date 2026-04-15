@@ -1,7 +1,50 @@
-<%- include('includes/header') %>
+<%- include('includes/header', {
+  title: 'Login | Dolce Brew Admin',
+  currentPage: 'login',
+  pageStyle: 'login',
+  member: typeof member !== "undefined" ? member : null
+}) %>
 
-<body>
-    <div>LOGIN PAGE</div>
-</body>
+<main class="auth-page">
+  <section class="auth-card">
+    <h1>Login</h1>
+    <p class="auth-sub">Enter your nickname and password to access admin space.</p>
 
+    <form id="login-form" class="auth-form" action="/admin/login" method="POST" novalidate>
+      <label class="field">
+        <span>Nickname</span>
+        <input
+          type="text"
+          name="memberNick"
+          id="login-nickname"
+          required
+          minlength="2"
+          maxlength="40"
+        />
+        <small data-error-for="login-nickname"></small>
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <input
+          type="password"
+          name="memberPassword"
+          id="login-password"
+          required
+          minlength="4"
+        />
+        <small data-error-for="login-password"></small>
+      </label>
+
+      <button type="submit" class="btn-primary">Login</button>
+    </form>
+
+    <div class="auth-links">
+      <a href="/admin">Back to Home</a>
+      <a href="/admin/signup">Go to Signup</a>
+    </div>
+  </section>
+</main>
+
+<script src="/js/login.js" defer></script>
 <%- include('includes/footer') %>

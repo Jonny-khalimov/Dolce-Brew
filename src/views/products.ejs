@@ -1,11 +1,66 @@
-<%- include('includes/header') %>
+<%- include('includes/header', {
+  title: 'Products | Dolce Brew Admin',
+  currentPage: 'products',
+  pageStyle: 'products',
+  member: typeof member !== "undefined" ? member : null
+}) %>
 
-<body>
-    <div>PRODUCT PAGE</div>
+<main class="products-page">
+  <% const isMember = typeof member !== "undefined" && member; %>
+  <% if (!isMember) { %>
+    <section class="guard-card">
+      <h1>Admin access required</h1>
+      <p>Please login to manage products.</p>
+      <a href="/admin/login" class="btn-main">Go to Login</a>
+    </section>
+  <% } else { %>
+    <section class="products-head">
+      <h1>Products</h1>
+      <a href="#" class="btn-main">Add Product</a>
+    </section>
 
-    <% products.map((value,key) => { %>
-        <p><%= value.productName %> -  <%= value.productSize %> - <%= value.productPrice %></p>
-    <%} ) %>
-</body>
+    <section class="filters" data-filters>
+      <button class="chip is-active" data-category="ALL">ALL</button>
+      <button class="chip" data-category="COFFEE">COFFEE</button>
+      <button class="chip" data-category="NON_COFFEE">NON_COFFEE</button>
+      <button class="chip" data-category="JUICE">JUICE</button>
+      <button class="chip" data-category="SMOOTHIE">SMOOTHIE</button>
+      <button class="chip" data-category="DESSERTS">DESSERTS</button>
+      <input type="search" placeholder="Search products..." data-product-search />
+    </section>
 
+    <section class="product-grid" data-product-grid>
+      <% const productData = (typeof products !== "undefined" && Array.isArray(products) && products.length)
+          ? products
+          : [
+            { productName: "Velvet Latte", productCategory: "COFFEE", productPrice: 5.8, productDesc: "Silky espresso and milk.", productImage: "/images/default-product.jpg" },
+            { productName: "Citrus Juice", productCategory: "JUICE", productPrice: 4.5, productDesc: "Fresh orange and yuzu blend.", productImage: "/images/default-product.jpg" },
+            { productName: "Açaí Smoothie", productCategory: "SMOOTHIE", productPrice: 7.2, productDesc: "Berry-rich creamy smoothie.", productImage: "/images/default-product.jpg" }
+          ]; %>
+
+      <% productData.forEach(function(product) { %>
+        <article class="product-card" data-name="<%= product.productName || '' %>" data-category="<%= product.productCategory || 'COFFEE' %>">
+          <div class="media">
+            <img src="<%= product.productImage || '/images/default-product.jpg' %>" alt="<%= product.productName || 'Product' %>" />
+            <span class="media-fallback" aria-hidden="true"></span>
+          </div>
+          <div class="card-body">
+            <div class="line">
+              <h3><%= product.productName || 'Unnamed Product' %></h3>
+              <strong>$<%= typeof product.productPrice !== "undefined" ? product.productPrice : '0.00' %></strong>
+            </div>
+            <p class="category"><%= product.productCategory || 'COFFEE' %></p>
+            <p class="desc"><%= product.productDesc || 'No description available.' %></p>
+            <div class="actions">
+              <button type="button">Edit</button>
+              <button type="button" class="danger">Delete</button>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </section>
+  <% } %>
+</main>
+
+<script src="/js/products.js" defer></script>
 <%- include('includes/footer') %>

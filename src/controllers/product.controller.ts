@@ -11,15 +11,19 @@ const productService = new ProductService()
 const productController: T = {};
 
 /** BSSR */
-productController.getAllProducts =  async (req:Request, res:Response) => {
-   try{
-    console.log("getAllProducts");
-    const data = await productService.getAllProducts();
-    res.render("products", {products:data});
-   }catch(err){
-    console.log("getAllProducts", err);
-    if(err instanceof Errors) res.status(err.code).json(err);
-    else res.status(Errors.standard.code).json(Errors.standard);
+productController.getAllProducts = async (req: AdminRequest, res: Response) => {
+   try {
+      console.log("getAllProducts");
+      const data = await productService.getAllProducts();
+
+      res.render("products", {
+         products: data,
+         member: req.session?.member || null,
+      });
+   } catch (err) {
+      console.log("getAllProducts", err);
+      if (err instanceof Errors) res.status(err.code).json(err);
+      else res.status(Errors.standard.code).json(Errors.standard);
    }
 };
 

@@ -11,6 +11,7 @@ const adminController: T = {};
 adminController.goHome = (req: Request, res: Response) => {
    try {
       res.render("home");
+      
    } catch (err) {
       console.log("Error on goHome", err);
    }
@@ -86,11 +87,15 @@ adminController.processLogout = async (req: AdminRequest, res: Response) => {
    }
 };
 /** Users get & update */
-adminController.getUsers =  async (req: Request, res: Response) => {
+adminController.getUsers = async (req: AdminRequest, res: Response) => {
    try {
-      console.log("getUsers")
+      console.log("getUsers");
       const result = await memberService.getUsers();
-      res.render("users", { users:result });
+
+      res.render("users", {
+  users: result,
+  member: req.session?.member || null,
+});
    } catch (err) {
       console.log("Error on getUsers", err);
       res.redirect("/admin/login");

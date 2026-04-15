@@ -1,6 +1,65 @@
-<%- include('includes/header') %>
-<body>
-    <div>USERS PAGE</div>
-</body>
+<%- include('includes/header', {
+  title: 'Users | Dolce Brew Admin',
+  currentPage: 'users',
+  pageStyle: 'users',
+  member: typeof member !== "undefined" ? member : null,
+  usersPath: '/admin/user/all'
+}) %>
 
+<main class="users-page">
+  <% const isMember = typeof member !== "undefined" && member; %>
+  <% if (!isMember) { %>
+    <section class="guard-card">
+      <h1>Admin access required</h1>
+      <p>Please login to manage users.</p>
+      <a href="/admin/login" class="btn-main">Go to Login</a>
+    </section>
+  <% } else { %>
+    <section class="users-head">
+      <h1>Users</h1>
+      <input type="search" placeholder="Search nickname or phone..." data-user-search />
+    </section>
+
+    <section class="user-table-wrap">
+      <table class="user-table" data-user-table>
+        <thead>
+          <tr>
+            <th>Profile</th>
+            <th>Nickname</th>
+            <th>Phone Number</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% const userData = (typeof users !== "undefined" && Array.isArray(users) && users.length)
+              ? users
+              : [
+                { memberNick: "maya_roast", memberPhone: "+1 415 555 0192", memberStatus: "ACTIVE", memberImage: "/images/default-user.png" },
+                { memberNick: "shift_leo", memberPhone: "+1 646 555 0144", memberStatus: "INVITED", memberImage: "/images/default-user.png" }
+              ]; %>
+          <% userData.forEach(function(user) { %>
+            <tr data-search="<%= ((user.memberNick || '') + ' ' + (user.memberPhone || '')).toLowerCase() %>">
+              <td>
+                <span class="avatar-wrap">
+                  <img src="<%= user.memberImage || '/images/default-user.png' %>" alt="<%= user.memberNick || 'User' %>" />
+                </span>
+              </td>
+              <td><%= user.memberNick || '-' %></td>
+              <td><%= user.memberPhone || '-' %></td>
+              <td><span class="status"><%= user.memberStatus || 'ACTIVE' %></span></td>
+              <td class="actions">
+                <button type="button">View</button>
+                <button type="button">Edit</button>
+                <button type="button" class="danger">Delete</button>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </section>
+  <% } %>
+</main>
+
+<script src="/js/users.js" defer></script>
 <%- include('includes/footer') %>

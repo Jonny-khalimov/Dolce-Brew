@@ -1,7 +1,88 @@
-<%- include('includes/header') %>
+<%- include('includes/header', {
+  title: 'Home | Dolce Brew Admin',
+  currentPage: 'home',
+  pageStyle: 'home',
+  member: typeof member !== "undefined" ? member : null
+}) %>
 
-<body>
-    <div class="format1">COFFEE</div>
-</body>
+<main class="home-page">
+  <div class="bg-layer" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="grain"></span>
+  </div>
 
+  <% const isMember = typeof member !== "undefined" && member; %>
+
+  <section class="hero-shell">
+    <article class="hero-card">
+      <div class="hero-left">
+        <p class="eyebrow"><%= isMember ? 'Admin Space • Dolce Brew' : 'Crafted Daily • Premium Roastery' %></p>
+        <h1><%= isMember ? 'Welcome back, brew manager' : 'Savor the Perfect Brew' %></h1>
+        <p class="hero-copy">
+          <%= isMember
+            ? 'Quickly jump into product and user management from your premium control surface.'
+            : 'A warm coffee atmosphere blended with futuristic clarity for your next-level cafe operations.' %>
+        </p>
+        <div class="hero-actions">
+          <% if (!isMember) { %>
+            <a class="btn btn-primary" href="/admin/login">Login</a>
+            <a class="btn btn-secondary" href="/admin/signup">Signup</a>
+          <% } else { %>
+            <a class="btn btn-primary" href="/admin/product/all">Open Products</a>
+            <a class="btn btn-secondary" href="/admin/getUsers">Manage Users</a>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="cup-stage" data-float>
+          <div class="steam steam-1"></div>
+          <div class="steam steam-2"></div>
+          <div class="steam steam-3"></div>
+          <img src="/images/coffee-hero.png" alt="Coffee Cup Hero" class="cup-image" />
+          <span class="cup-fallback" aria-hidden="true"></span>
+          <span class="cup-glow"></span>
+        </div>
+      </div>
+      <div class="floating-shape" aria-hidden="true"></div>
+    </article>
+  </section>
+
+  <% if (isMember) { %>
+    <section class="dashboard-preview">
+      <div class="stat-grid">
+        <article class="stat-card">
+          <h3>Total Products</h3>
+          <p>54</p>
+        </article>
+        <article class="stat-card">
+          <h3>Total Users</h3>
+          <p>326</p>
+        </article>
+        <article class="stat-card">
+          <h3>Orders Today</h3>
+          <p>48</p>
+        </article>
+        <article class="stat-card">
+          <h3>Revenue</h3>
+          <p>$1,980</p>
+        </article>
+      </div>
+      <div class="quick-links">
+        <a href="/admin/product/all" class="quick-card">
+          <h4>Product Management</h4>
+          <p>Update menu categories, prices, and featured products.</p>
+        </a>
+        <a href="/admin/getUsers" class="quick-card">
+          <h4>User Management</h4>
+          <p>Review user activity and manage admin/customer profiles.</p>
+        </a>
+      </div>
+    </section>
+  <% } %>
+</main>
+
+<script src="/js/home.js" defer></script>
 <%- include('includes/footer') %>

@@ -1,7 +1,80 @@
-<%- include('includes/header') %>
+<%- include('includes/header', {
+  title: 'Signup | Dolce Brew Admin',
+  currentPage: 'signup',
+  pageStyle: 'signup',
+  member: typeof member !== "undefined" ? member : null
+}) %>
 
-<body>
-    <div>SIGNUP PAGE</div>
-</body>
+<main class="auth-page">
+  <section class="auth-card">
+    <h1>Signup</h1>
+    <p class="auth-sub">Create your admin profile with nickname, phone number, password, and profile image.</p>
 
+    <form
+      id="signup-form"
+      class="auth-form"
+      action="/admin/signup"
+      method="POST"
+      enctype="multipart/form-data"
+      novalidate
+    >
+      <label class="field">
+        <span>Nickname</span>
+        <input
+          type="text"
+          name="memberNick"
+          id="signup-nickname"
+          required
+          minlength="2"
+          maxlength="40"
+        />
+        <small data-error-for="signup-nickname"></small>
+      </label>
+
+      <label class="field">
+        <span>Phone Number</span>
+        <input
+          type="tel"
+          name="memberPhone"
+          id="signup-phone"
+          required
+        />
+        <small data-error-for="signup-phone"></small>
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <input
+          type="password"
+          name="memberPassword"
+          id="signup-password"
+          required
+          minlength="4"
+        />
+        <small data-error-for="signup-password"></small>
+      </label>
+
+      <label class="field">
+        <span>Profile Image</span>
+        <input
+          type="file"
+          name="memberImage"
+          id="signup-image"
+          accept="image/*"
+          required
+        />
+        <small data-error-for="signup-image"></small>
+      </label>
+
+      <button type="submit" class="btn-primary">Signup</button>
+    </form>
+
+    <div class="auth-links">
+      <a href="/admin">Back to Home</a>
+      <a href="/admin/login">Go to Login</a>
+    </div>
+  </section>
+</main>
+
+<script src="/js/signup.js" defer></script>
 <%- include('includes/footer') %>
