@@ -7,6 +7,7 @@
 
 <main class="products-page">
   <% const isMember = typeof member !== "undefined" && member; %>
+
   <% if (!isMember) { %>
     <section class="guard-card">
       <h1>Admin access required</h1>
@@ -14,9 +15,59 @@
       <a href="/admin/login" class="btn-main">Go to Login</a>
     </section>
   <% } else { %>
+
     <section class="products-head">
-      <h1>Products</h1>
-      <a href="#" class="btn-main">Add Product</a>
+      <div class="products-head-top">
+        <h1>Products</h1>
+        <details class="add-product-details">
+          <summary class="btn-main add-product-summary" role="button">Add New Product</summary>
+          <div class="add-product-card">
+          <form
+            class="add-product-form"
+            method="post"
+            action="/admin/create/product"
+            enctype="multipart/form-data"
+          >
+            <input type="hidden" name="productCollection" id="add-product-collection" value="OTHER" />
+            <input type="hidden" name="productLeftCount" value="100" />
+
+            <div class="add-product-fields">
+              <label class="add-product-field">
+                <span>Product name</span>
+                <input type="text" name="productName" required autocomplete="off" placeholder="e.g. Velvet Latte" />
+              </label>
+              <label class="add-product-field">
+                <span>Price</span>
+                <input type="number" name="productPrice" required min="0" step="0.01" placeholder="0.00" />
+              </label>
+              <label class="add-product-field add-product-field--full">
+                <span>Category</span>
+                <select name="productCategory" id="add-product-category" required>
+                  <option value="" disabled selected>Select category</option>
+                  <option value="COFFEE">Coffee</option>
+                  <option value="NON_COFFEE">Non-coffee</option>
+                  <option value="JUICE">Juice</option>
+                  <option value="SMOOTHIE">Smoothie</option>
+                  <option value="DESSERTS">Desserts</option>
+                </select>
+              </label>
+              <label class="add-product-field add-product-field--full">
+                <span>Product description</span>
+                <textarea name="productDesc" rows="4" placeholder="Describe ingredients, size notes, or serving tips"></textarea>
+              </label>
+              <label class="add-product-field add-product-field--full add-product-field--file">
+                <span>Product images</span>
+                <input type="file" name="productImages" accept="image/*" multiple required />
+                <small class="add-product-hint">Up to 5 images (JPEG, PNG, WebP)</small>
+              </label>
+            </div>
+            <div class="add-product-actions">
+              <button type="submit" class="btn-main add-product-submit">Save product</button>
+            </div>
+          </form>
+          </div>
+        </details>
+      </div>
     </section>
 
     <section class="filters" data-filters>
@@ -31,36 +82,93 @@
 
     <section class="product-grid" data-product-grid>
       <% const productData = (typeof products !== "undefined" && Array.isArray(products) && products.length)
-          ? products
-          : [
-            { productName: "Velvet Latte", productCategory: "COFFEE", productPrice: 5.8, productDesc: "Silky espresso and milk.", productImage: "/images/default-product.jpg" },
-            { productName: "Citrus Juice", productCategory: "JUICE", productPrice: 4.5, productDesc: "Fresh orange and yuzu blend.", productImage: "/images/default-product.jpg" },
-            { productName: "Açaí Smoothie", productCategory: "SMOOTHIE", productPrice: 7.2, productDesc: "Berry-rich creamy smoothie.", productImage: "/images/default-product.jpg" }
-          ]; %>
+        ? products
+        : 
+        [
+          {
+            productName: "Velvet Latte",
+            productCategory: "COFFEE",
+            productPrice: 5.8,
+            productDesc: "Silky espresso and milk.",
+            productStatus: "PAUSE",
+            productImages: ["/img/default-product.jpg"]
+          },
+          {
+            productName: "Citrus Juice",
+            productCategory: "JUICE",
+            productPrice: 4.5,
+            productDesc: "Fresh orange and yuzu blend.",
+            productStatus: "PROCESS",
+            productImages: ["/img/default-product.jpg"]
+          },
+          {
+            productName: "Açaí Smoothie",
+            productCategory: "SMOOTHIE",
+            productPrice: 7.2,
+            productDesc: "Berry-rich creamy smoothie.",
+            productStatus: "DELETE",
+            productImages: ["/img/default-product.jpg"]
+          }
+        ];
+      %>
 
-      <% productData.forEach(function(product) { %>
-        <article class="product-card" data-name="<%= product.productName || '' %>" data-category="<%= product.productCategory || 'COFFEE' %>">
+      <% productData.forEach(function(product, key) { %>
+        <article
+          class="product-card"
+          data-name="<%= product.productName || '' %>"
+          data-category="<%= product.productCategory || '' %>"
+        >
           <div class="media">
-            <img src="<%= product.productImage || '/images/default-product.jpg' %>" alt="<%= product.productName || 'Product' %>" />
+            <img
+              src="<%= product.productImages && product.productImages.length
+                ? (product.productImages[0].startsWith('/') ? product.productImages[0] : '/' + product.productImages[0])
+                : '/img/default-product.jpg' %>"
+              alt="<%= product.productName || 'Product' %>"
+            />
             <span class="media-fallback" aria-hidden="true"></span>
           </div>
+
           <div class="card-body">
             <div class="line">
               <h3><%= product.productName || 'Unnamed Product' %></h3>
               <strong>$<%= typeof product.productPrice !== "undefined" ? product.productPrice : '0.00' %></strong>
             </div>
-            <p class="category"><%= product.productCategory || 'COFFEE' %></p>
+
+            <p class="category"><%= product.productCategory || 'NO CATEGORY' %></p>
             <p class="desc"><%= product.productDesc || 'No description available.' %></p>
+
             <div class="actions">
-              <button type="button">Edit</button>
-              <button type="button" class="danger">Delete</button>
-            </div>
-          </div>
+  <button type="button">Edit</button>
+
+  <select
+    class="spec-select new-product-status"
+    id="product-status-<%= key %>"
+    data-id="<%= product._id %>"
+  >
+    <option value="PAUSE" <%= product.productStatus === 'PAUSE' ? 'selected' : '' %>>OUT OF STOCK</option>
+    <option value="PROCESS" <%= product.productStatus === 'PROCESS' ? 'selected' : '' %>>PROCESS</option>
+    <option value="DELETE" <%= product.productStatus === 'DELETE' ? 'selected' : '' %>>DELETE</option>
+  </select>
+</div>
         </article>
       <% }) %>
     </section>
+
   <% } %>
 </main>
 
 <script src="/js/products.js" defer></script>
+<script>
+(function () {
+  var cat = document.getElementById("add-product-category");
+  var coll = document.getElementById("add-product-collection");
+  if (!cat || !coll) return;
+  var map = { COFFEE: "COFFEE", NON_COFFEE: "NON_COFFEE", JUICE: "ADE", SMOOTHIE: "SMOOTHIE", DESSERTS: "DESSERT" };
+  function sync() {
+    var v = cat.value;
+    coll.value = map[v] || "OTHER";
+  }
+  cat.addEventListener("change", sync);
+})();
+</script>
 <%- include('includes/footer') %>

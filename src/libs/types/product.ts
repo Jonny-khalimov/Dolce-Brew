@@ -1,10 +1,11 @@
 import {ObjectId} from "mongoose";
-import { ProductCollection, ProductSize, ProductStatus, ProductVolume } from "../enums/product.enum";
+import { ProductCategory, ProductCollection, ProductSize, ProductStatus, ProductVolume } from "../enums/product.enum";
 
 export interface Product{
     _id:ObjectId;
     productStatus:ProductStatus;
     productCollection:ProductCollection;
+    productCategory: ProductCategory;
     productName:String;
     productPrice:Number;
     productLeftCount:Number;
@@ -17,10 +18,11 @@ export interface Product{
 
 export interface ProductInput {
     productStatus?:ProductStatus;
-    productCollection:ProductCollection;
+    productCollection?:ProductCollection;
+    productCategory: ProductCategory;
     productName:String;
     productPrice:Number;
-    productLeftCount:Number;
+    productLeftCount?:Number;
     productSize?:ProductSize;
     productVolume?:ProductVolume;
     productDesc?:String;
@@ -32,6 +34,7 @@ export interface ProductUpdateInput {
     _id:ObjectId;
     productStatus?:ProductStatus;
     productCollection?:ProductCollection;
+    productCategory?: ProductCategory;
     productName?:String;
     productPrice?:Number;
     productLeftCount?:Number;

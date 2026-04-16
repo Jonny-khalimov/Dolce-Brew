@@ -30,3 +30,11 @@ export enum ProductCollection {
     OTHER = "OTHER",
     SIGNATURE = "SIGNATURE"
 }
+
+export enum ProductCategory {
+  COFFEE = "COFFEE",
+  JUICE = "JUICE",
+  NON_COFFEE = "NON_COFFEE",
+  SMOOTHIE = "SMOOTHIE",
+  DESSERTS = "DESSERTS",
+}

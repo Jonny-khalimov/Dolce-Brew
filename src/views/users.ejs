@@ -42,10 +42,10 @@
             <tr data-search="<%= ((user.memberNick || '') + ' ' + (user.memberPhone || '')).toLowerCase() %>">
               <td>
   <span class="avatar-wrap">
-    <img
-      src="<%= user.memberImage ? user.memberImage : '/images/default-user.png' %>"
-      alt="<%= user.memberNick || 'User' %>"
-    />
+   <img
+  src="<%= member.memberImage ? '/uploads/members/' + member.memberImage : '/img/default-user.png' %>"
+  alt="user"
+/>
   </span>
 </td>
               <td><%= user.memberNick || '-' %></td>

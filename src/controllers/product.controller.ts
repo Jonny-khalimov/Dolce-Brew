@@ -1,4 +1,5 @@
 import  {Request,Response} from "express";
+import path from "path";
 import { T } from "../libs/types/common";
 import Errors, { HttpCode, Message } from "../libs/error";
 import ProductService from "../service.models/Product.service";
@@ -34,8 +35,11 @@ productController.createNewProduct =  async (req:AdminRequest, res:Response) => 
     if(!req.files?.length) throw new Errors(HttpCode.INTERNAL_SERVER_ERROR,Message.CREATE_FAILED);
     
     const data:ProductInput = req.body;
-    data.productImages = req.files?.map(ele => {
-        return ele.path.replace(/\\/g,"/"); // for windows users
+    console.log("productCategory:", data.productCategory);
+    const uploadsRoot = path.join(process.cwd(), "uploads");
+    data.productImages = req.files?.map((ele) => {
+        const rel = path.relative(uploadsRoot, ele.path).replace(/\\/g, "/");
+        return "/uploads/" + rel;
     });
     await productService.createNewProduct(data);
      res.send(`<script> alert("Sucessfully created"); window.location.replace('/admin/product/all'); </script>`);
