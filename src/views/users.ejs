@@ -41,10 +41,13 @@
           <% userData.forEach(function(user) { %>
             <tr data-search="<%= ((user.memberNick || '') + ' ' + (user.memberPhone || '')).toLowerCase() %>">
               <td>
-                <span class="avatar-wrap">
-                  <img src="<%= user.memberImage || '/images/default-user.png' %>" alt="<%= user.memberNick || 'User' %>" />
-                </span>
-              </td>
+  <span class="avatar-wrap">
+    <img
+      src="<%= user.memberImage ? user.memberImage : '/images/default-user.png' %>"
+      alt="<%= user.memberNick || 'User' %>"
+    />
+  </span>
+</td>
               <td><%= user.memberNick || '-' %></td>
               <td><%= user.memberPhone || '-' %></td>
               <td><span class="status"><%= user.memberStatus || 'ACTIVE' %></span></td>

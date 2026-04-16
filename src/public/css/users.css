@@ -1,46 +1,66 @@
 body {
   margin: 0;
   font-family: "Inter", system-ui, sans-serif;
-  color: #f5e6d3;
-  background: radial-gradient(900px 500px at 0% 0%, #2a4a3f 0%, transparent 58%),
-    radial-gradient(700px 420px at 100% 0%, #8a4d28 0%, transparent 58%), #101113;
+  color: #2f1d14;
+  background:
+    radial-gradient(circle at 20% 20%, #fff6ec, transparent 40%),
+    radial-gradient(circle at 80% 70%, #f0d2b6, transparent 45%),
+    linear-gradient(120deg, #f7efe5, #e8d2b9, #d6a97a);
 }
 
-.site-header { padding: 1.2rem 1rem 0; }
+.site-header {
+  padding: 1.2rem 1rem 0;
+}
+
 .site-nav {
   margin: 0 auto;
   width: fit-content;
   display: flex;
   gap: 1.2rem;
   padding: 0.7rem 1rem;
-  border: 1px solid rgba(245, 230, 211, 0.2);
+  border: 1px solid rgba(121, 78, 45, 0.16);
   border-radius: 999px;
-  background: rgba(12, 12, 13, 0.38);
+  background: rgba(126, 102, 79, 0.38);
+  backdrop-filter: blur(8px);
 }
-.nav-link { color: #f5e6d3; text-decoration: none; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
-.nav-link.is-active { color: #fff; }
+
+.nav-link {
+  color: #fffaf5;
+  text-decoration: none;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.nav-link.is-active {
+  color: #ffffff;
+}
 
 .users-page {
   max-width: 1180px;
   margin: 0 auto;
   padding: 1.25rem 1rem 2.5rem;
+  color: #2f1d14;
 }
 
 .guard-card {
-  border: 1px solid rgba(245, 230, 211, 0.2);
-  background: rgba(16, 16, 17, 0.7);
+  border: 1px solid rgba(121, 78, 45, 0.14);
+  background: rgba(255, 250, 243, 0.72);
+  backdrop-filter: blur(10px);
   border-radius: 20px;
   padding: 1.3rem;
   text-align: center;
+  box-shadow: 0 14px 30px rgba(121, 78, 45, 0.10);
 }
 
 .btn-main {
   text-decoration: none;
-  color: #fff8ef;
-  background: linear-gradient(120deg, #8f5630, #c67c4e);
+  color: #fffaf5;
+  background: linear-gradient(120deg, #b56f42, #c98654);
   border-radius: 999px;
   padding: 0.7rem 1.15rem;
   font-weight: 600;
+  box-shadow: 0 10px 20px rgba(181, 111, 66, 0.18);
 }
 
 .users-head {
@@ -50,23 +70,32 @@ body {
   justify-content: space-between;
 }
 
-.users-head h1 { margin: 0; font-family: "Playfair Display", Georgia, serif; }
+.users-head h1 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  color: #2a1a12;
+}
 
 .users-head input {
   min-width: 250px;
   border-radius: 999px;
-  border: 1px solid rgba(245, 230, 211, 0.25);
-  background: rgba(245, 230, 211, 0.09);
-  color: #f5e6d3;
+  border: 1px solid rgba(181, 111, 66, 0.16);
+  background: rgba(255, 250, 243, 0.72);
+  color: #3b271d;
   padding: 0.58rem 0.9rem;
+}
+
+.users-head input::placeholder {
+  color: #9b755c;
 }
 
 .user-table-wrap {
   margin-top: 1rem;
-  border: 1px solid rgba(245, 230, 211, 0.2);
-  background: rgba(16, 16, 17, 0.72);
+  border: 1px solid rgba(121, 78, 45, 0.14);
+  background: linear-gradient(160deg, rgba(255, 248, 240, 0.9), rgba(239, 220, 198, 0.88));
   border-radius: 16px;
   overflow: auto;
+  box-shadow: 0 16px 32px rgba(121, 78, 45, 0.10);
 }
 
 .user-table {
@@ -78,9 +107,15 @@ body {
 .user-table th,
 .user-table td {
   padding: 0.8rem;
-  border-bottom: 1px solid rgba(245, 230, 211, 0.1);
+  border-bottom: 1px solid rgba(121, 78, 45, 0.10);
   text-align: left;
   font-size: 0.88rem;
+  color: #3b271d;
+}
+
+.user-table th {
+  color: #7a4a2a;
+  font-weight: 700;
 }
 
 .avatar-wrap {
@@ -90,7 +125,8 @@ body {
   display: inline-grid;
   place-items: center;
   overflow: hidden;
-  background: linear-gradient(135deg, #7b4b2f, #3c2a20);
+  background: linear-gradient(135deg, #d7b08a, #b98559);
+  border: 1px solid rgba(121, 78, 45, 0.12);
 }
 
 .avatar-wrap img {
@@ -103,7 +139,9 @@ body {
   display: inline-block;
   padding: 0.22rem 0.5rem;
   border-radius: 999px;
-  background: rgba(198, 124, 78, 0.2);
+  background: rgba(198, 124, 78, 0.14);
+  color: #8a5a3c;
+  border: 1px solid rgba(198, 124, 78, 0.16);
 }
 
 .actions {
@@ -112,20 +150,32 @@ body {
 }
 
 .actions button {
-  border: 1px solid rgba(245, 230, 211, 0.25);
+  border: 1px solid rgba(181, 111, 66, 0.2);
   border-radius: 9px;
   padding: 0.3rem 0.55rem;
-  background: rgba(245, 230, 211, 0.08);
-  color: #f5e6d3;
+  background: rgba(255, 250, 243, 0.75);
+  color: #4b2f22;
   cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.actions .danger { border-color: rgba(220, 96, 96, 0.4); color: #f7a6a6; }
+.actions button:hover {
+  background: #f3e4d4;
+  border-color: #c67c4e;
+}
+
+.actions .danger {
+  border-color: rgba(178, 59, 59, 0.22);
+  color: #b23b3b;
+}
 
 @media (max-width: 680px) {
   .users-head {
     flex-direction: column;
     align-items: flex-start;
   }
-  .users-head input { min-width: 100%; }
+
+  .users-head input {
+    min-width: 100%;
+  }
 }

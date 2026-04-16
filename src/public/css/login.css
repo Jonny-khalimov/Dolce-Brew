@@ -10,12 +10,9 @@
 *::after { box-sizing: border-box; }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  background: radial-gradient(900px 500px at 0% 0%, #2f4c40 0%, transparent 58%),
-    radial-gradient(700px 420px at 100% 0%, #824621 0%, transparent 58%), #111214;
-  color: var(--cream);
-  font-family: "Inter", system-ui, sans-serif;
+  background: radial-gradient(circle at 20% 20%, #fff6ec, transparent 40%),
+              radial-gradient(circle at 80% 70%, #f0d2b6, transparent 45%),
+              linear-gradient(120deg, #f7efe5, #e8d2b9, #d6a97a);
 }
 
 .site-header { padding: 1.25rem 1rem 0; }

@@ -27,8 +27,8 @@
         </p>
         <div class="hero-actions">
           <% if (!isMember) { %>
-            <a class="btn btn-primary" href="/admin/login">Login</a>
-            <a class="btn btn-secondary" href="/admin/signup">Signup</a>
+            <!-- <a class="btn btn-primary" href="/admin/login">Login</a> -->
+            <!-- <a class="btn btn-secondary" href="/admin/signup">Signup</a> -->
           <% } else { %>
             <a class="btn btn-primary" href="/admin/product/all">Open Products</a>
             <a class="btn btn-secondary" href="/admin/getUsers">Manage Users</a>
@@ -37,16 +37,56 @@
       </div>
 
       <div class="hero-right">
-        <div class="cup-stage" data-float>
-          <div class="steam steam-1"></div>
-          <div class="steam steam-2"></div>
-          <div class="steam steam-3"></div>
-          <img src="/images/coffee-hero.png" alt="Coffee Cup Hero" class="cup-image" />
-          <span class="cup-fallback" aria-hidden="true"></span>
-          <span class="cup-glow"></span>
-        </div>
-      </div>
-      <div class="floating-shape" aria-hidden="true"></div>
+  <div class="cup-stage">
+    <svg class="cup-svg" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="coffeeGrad" cx="40%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#5c3620"/>
+          <stop offset="100%" stop-color="#2a1508"/>
+        </radialGradient>
+        <radialGradient id="foamGrad" cx="40%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#e8c99a"/>
+          <stop offset="100%" stop-color="#c8a06a"/>
+        </radialGradient>
+      </defs>
+      <!-- Steam wisps -->
+      <path class="steam s1" d="M155 120 Q146 103 155 87 Q164 71 155 55" fill="none" stroke="#f5e6d3" stroke-width="2.5" stroke-linecap="round"/>
+      <path class="steam s2" d="M200 110 Q191 91 200 73 Q209 55 200 38" fill="none" stroke="#f5e6d3" stroke-width="2.5" stroke-linecap="round"/>
+      <path class="steam s3" d="M245 120 Q254 103 245 87 Q236 71 245 55" fill="none" stroke="#f5e6d3" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Saucer -->
+      <ellipse cx="200" cy="358" rx="110" ry="18" fill="#3d2214"/>
+      <ellipse cx="200" cy="355" rx="104" ry="14" fill="#4a2a18"/>
+      <ellipse cx="200" cy="353" rx="92" ry="11" fill="#3d2214"/>
+      <!-- Cup body -->
+      <path d="M112 230 Q108 318 120 328 Q160 342 200 342 Q240 342 280 328 Q292 318 288 230 Z" fill="#3d2214"/>
+      <path d="M112 230 Q110 290 116 318 Q130 330 150 335 Q128 320 125 250 Z" fill="#2a1508" fill-opacity="0.5"/>
+      <!-- Coffee surface -->
+      <ellipse cx="200" cy="232" rx="76" ry="18" fill="url(#coffeeGrad)"/>
+      <ellipse cx="200" cy="232" rx="68" ry="15" fill="none" stroke="#c8a06a" stroke-width="5" stroke-opacity="0.5"/>
+      <!-- Latte art heart -->
+      <path d="M190 230 Q192 224 200 229 Q208 224 210 230 Q212 237 200 243 Q188 237 190 230Z" fill="url(#foamGrad)" fill-opacity="0.75"/>
+      <!-- Shimmer -->
+      <ellipse class="shimmer" cx="180" cy="228" rx="14" ry="4" fill="#f5e6d3" fill-opacity="0.2" transform="rotate(-20,180,228)"/>
+      <!-- Rim -->
+      <ellipse cx="200" cy="230" rx="78" ry="19" fill="none" stroke="#5c3620" stroke-width="3"/>
+      <!-- Handle -->
+      <path d="M288 250 Q328 250 328 280 Q328 310 288 308" fill="none" stroke="#3d2214" stroke-width="14" stroke-linecap="round"/>
+      <path d="M288 250 Q322 252 322 280 Q322 308 288 308" fill="none" stroke="#4a2a18" stroke-width="7" stroke-linecap="round"/>
+      <!-- Brand text -->
+      <text x="200" y="308" text-anchor="middle"
+            font-family="Georgia,serif"
+            font-size="12"
+            fill="#ffffff"
+            fill-opacity="0.95"
+           letter-spacing="2"
+           font-weight="600"
+          style="filter: drop-shadow(0 2px 6px rgba(255,255,255,0.25));">
+          Dolce Brew
+      </text>
+    </svg>
+  </div>
+</div>
+
     </article>
   </section>
 
@@ -75,7 +115,7 @@
           <h4>Product Management</h4>
           <p>Update menu categories, prices, and featured products.</p>
         </a>
-        <a href="/admin/getUsers" class="quick-card">
+        <a href="/admin/user/all" class="quick-card">
           <h4>User Management</h4>
           <p>Review user activity and manage admin/customer profiles.</p>
         </a>

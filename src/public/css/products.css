@@ -1,9 +1,7 @@
 body {
-  margin: 0;
-  font-family: "Inter", system-ui, sans-serif;
-  color: #f5e6d3;
-  background: radial-gradient(900px 500px at 0% 0%, #2a4a3f 0%, transparent 58%),
-    radial-gradient(700px 420px at 100% 0%, #8a4d28 0%, transparent 58%), #101113;
+  background: radial-gradient(circle at 20% 20%, #fff6ec, transparent 40%),
+              radial-gradient(circle at 80% 70%, #f0d2b6, transparent 45%),
+              linear-gradient(120deg, #f7efe5, #e8d2b9, #d6a97a);
 }
 
 .site-header { padding: 1.2rem 1rem 0; }
@@ -24,14 +22,17 @@ body {
   max-width: 1180px;
   margin: 0 auto;
   padding: 1.25rem 1rem 2.5rem;
+  color: #2f1d14;
 }
 
 .guard-card {
-  border: 1px solid rgba(245, 230, 211, 0.2);
-  background: rgba(16, 16, 17, 0.7);
+  border: 1px solid rgba(121, 78, 45, 0.14);
+  background: rgba(255, 250, 243, 0.72);
+  backdrop-filter: blur(10px);
   border-radius: 20px;
   padding: 1.3rem;
   text-align: center;
+  box-shadow: 0 14px 30px rgba(121, 78, 45, 0.10);
 }
 
 .products-head {
@@ -41,15 +42,20 @@ body {
   gap: 1rem;
 }
 
-.products-head h1 { margin: 0; font-family: "Playfair Display", Georgia, serif; }
+.products-head h1 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  color: #2a1a12;
+}
 
 .btn-main {
   text-decoration: none;
-  color: #fff8ef;
-  background: linear-gradient(120deg, #8f5630, #c67c4e);
+  color: #fffaf5;
+  background: linear-gradient(120deg, #b56f42, #c98654);
   border-radius: 999px;
   padding: 0.7rem 1.15rem;
   font-weight: 600;
+  box-shadow: 0 10px 20px rgba(181, 111, 66, 0.18);
 }
 
 .filters {
@@ -61,25 +67,33 @@ body {
 }
 
 .chip {
-  border: 1px solid rgba(245, 230, 211, 0.25);
-  background: rgba(245, 230, 211, 0.08);
-  color: #f5e6d3;
+  border: 1px solid rgba(181, 111, 66, 0.18);
+  background: rgba(255, 250, 243, 0.68);
+  color: #7a4a2a;
   border-radius: 999px;
   padding: 0.45rem 0.7rem;
   font-size: 0.72rem;
   cursor: pointer;
 }
 
-.chip.is-active { background: #c67c4e; border-color: #c67c4e; }
+.chip.is-active {
+  background: #c67c4e;
+  border-color: #c67c4e;
+  color: #fffaf5;
+}
 
 .filters input {
   margin-left: auto;
   min-width: 220px;
   border-radius: 999px;
-  border: 1px solid rgba(245, 230, 211, 0.25);
-  background: rgba(245, 230, 211, 0.09);
-  color: #f5e6d3;
+  border: 1px solid rgba(181, 111, 66, 0.16);
+  background: rgba(255, 250, 243, 0.72);
+  color: #3b271d;
   padding: 0.58rem 0.9rem;
+}
+
+.filters input::placeholder {
+  color: #9b755c;
 }
 
 .product-grid {
@@ -92,8 +106,10 @@ body {
 .product-card {
   border-radius: 18px;
   overflow: hidden;
-  border: 1px solid rgba(245, 230, 211, 0.18);
-  background: rgba(18, 18, 19, 0.74);
+  border: 1px solid rgba(121, 78, 45, 0.14);
+  background: linear-gradient(160deg, rgba(255, 248, 240, 0.9), rgba(239, 220, 198, 0.88));
+  box-shadow: 0 16px 32px rgba(121, 78, 45, 0.10);
+  color: #2f1d14;
 }
 
 .media {
@@ -117,20 +133,61 @@ body {
 }
 
 .card-body { padding: 0.9rem; }
-.line { display: flex; justify-content: space-between; gap: 0.8rem; }
-.line h3 { margin: 0; font-size: 1rem; }
-.line strong { color: #f7bd95; }
-.category { margin: 0.3rem 0 0; font-size: 0.75rem; color: #ddc7b0; }
-.desc { margin: 0.4rem 0 0; font-size: 0.85rem; color: #ddc7b0; }
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
 
-.actions { margin-top: 0.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+.line h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #2f1d14; /* espresso text */
+}
+
+.line strong {
+  color: #b56f42; /* caramel price */
+}
+
+.category {
+  margin: 0.3rem 0 0;
+  font-size: 0.75rem;
+  color: #8a5a3c; /* soft brown */
+}
+
+.desc {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: #7a4a2a; /* readable brown */
+}
+
+.actions {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
 .actions button {
-  border: 1px solid rgba(245, 230, 211, 0.25);
+  border: 1px solid rgba(181, 111, 66, 0.2);
   border-radius: 10px;
-  padding: 0.45rem;
-  background: rgba(245, 230, 211, 0.08);
-  color: #f5e6d3;
+  padding: 0.5rem;
+  background: rgba(255, 250, 243, 0.75);
+  color: #4b2f22;
   cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* hover effect */
+.actions button:hover {
+  background: #f3e4d4;
+  border-color: #c67c4e;
+}
+
+/* delete button (optional improvement) */
+.actions button.danger {
+  color: #b23b3b;
+  border-color: rgba(178, 59, 59, 0.25);
 }
 .actions .danger { border-color: rgba(220, 96, 96, 0.4); color: #f7a6a6; }
 
