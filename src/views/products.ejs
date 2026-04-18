@@ -30,31 +30,117 @@
           >
             <input type="hidden" name="productCollection" id="add-product-collection" value="OTHER" />
             <input type="hidden" name="productLeftCount" value="100" />
+            <input type="hidden" name="temperature1" value="" />
+            <input type="hidden" name="temperature2" value="" />
+            <input type="hidden" name="temperature3" value="" />
+            <input type="hidden" name="temperature4" value="" />
+            <input type="hidden" name="temperature5" value="" />
+            <input type="hidden" name="temperature6" value="" />
+            <input type="hidden" name="size4" value="" />
+            <input type="hidden" name="size5" value="" />
+            <input type="hidden" name="size6" value="" />
+            <input type="hidden" name="price4" value="" />
+            <input type="hidden" name="price5" value="" />
+            <input type="hidden" name="price6" value="" />
+            <input type="checkbox" name="inStock4" class="product-hidden-post-slot" tabindex="-1" aria-hidden="true" />
+            <input type="checkbox" name="inStock5" class="product-hidden-post-slot" tabindex="-1" aria-hidden="true" />
+            <input type="checkbox" name="inStock6" class="product-hidden-post-slot" tabindex="-1" aria-hidden="true" />
 
             <div class="add-product-fields">
-              <label class="add-product-field">
+              <label class="add-product-field add-product-field--full">
                 <span>Product name</span>
                 <input type="text" name="productName" required autocomplete="off" placeholder="e.g. Velvet Latte" />
-              </label>
-              <label class="add-product-field">
-                <span>Price</span>
-                <input type="number" name="productPrice" required min="0" step="0.01" placeholder="0.00" />
               </label>
               <label class="add-product-field add-product-field--full">
                 <span>Category</span>
                 <select name="productCategory" id="add-product-category" required>
                   <option value="" disabled selected>Select category</option>
-                  <option value="COFFEE">Coffee</option>
-                  <option value="NON_COFFEE">Non-coffee</option>
-                  <option value="JUICE">Juice</option>
-                  <option value="SMOOTHIE">Smoothie</option>
-                  <option value="DESSERTS">Desserts</option>
+                  <option value="COFFEE">COFFEE</option>
+                  <option value="NON_COFFEE">NON-COFFEE</option>
+                  <option value="JUICE">JUICE</option>
+                  <option value="SMOOTHIE">SMOOTHIE</option>
+                  <option value="DESSERTS">DESSERTS</option>
                 </select>
               </label>
               <label class="add-product-field add-product-field--full">
                 <span>Product description</span>
                 <textarea name="productDesc" rows="4" placeholder="Describe ingredients, size notes, or serving tips"></textarea>
               </label>
+              <div class="add-product-field add-product-field--full add-product-size-block">
+                <span>Sizes</span>
+                <p class="add-product-hint">Each row: size, then <strong>HOT</strong> / <strong>ICE</strong> (both = 2 variants). Up to <strong>6 variants</strong> total (3 rows × both temps). Pick a size on rows 2–3 before temps.</p>
+                <div class="add-size-row" data-size-row="1">
+                  <label class="add-size-row__field">
+                    <span class="add-size-row__label">Size (1)</span>
+                    <select name="size1" required>
+                      <option value="REGULAR">REGULAR — 450 ml</option>
+                      <option value="LARGE">LARGE — 600 ml</option>
+                      <option value="EXTRA_LARGE">EXTRA LARGE — 1 L</option>
+                    </select>
+                  </label>
+                  <div class="add-size-row__field add-temp-checks" role="group" aria-label="Temperature">
+                    <span class="add-size-row__label">Temp</span>
+                    <label><input type="checkbox" class="product-temp-hot" data-size-row="1" /> HOT</label>
+                    <label><input type="checkbox" class="product-temp-ice" data-size-row="1" /> ICE</label>
+                  </div>
+                  <label class="add-size-row__field">
+                    <span class="add-size-row__label">Price ($)</span>
+                    <input type="number" name="price1" min="0" step="0.01" required placeholder="0.00" />
+                  </label>
+                  <label class="add-size-row__check">
+                    <input type="checkbox" name="inStock1" checked />
+                    <span>Available</span>
+                  </label>
+                </div>
+                <div class="add-size-row" data-size-row="2">
+                  <label class="add-size-row__field">
+                    <span class="add-size-row__label">Size (2)</span>
+                    <select name="size2">
+                      <option value="" selected>—</option>
+                      <option value="REGULAR">REGULAR — 450 ml</option>
+                      <option value="LARGE">LARGE — 600 ml</option>
+                      <option value="EXTRA_LARGE">EXTRA LARGE — 1 L</option>
+                    </select>
+                  </label>
+                  <div class="add-size-row__field add-temp-checks" role="group" aria-label="Temperature">
+                    <span class="add-size-row__label">Temp</span>
+                    <label><input type="checkbox" class="product-temp-hot" data-size-row="2" /> HOT</label>
+                    <label><input type="checkbox" class="product-temp-ice" data-size-row="2" /> ICE</label>
+                  </div>
+                  <label class="add-size-row__field">
+                    <span class="add-size-row__label">Price ($)</span>
+                    <input type="number" name="price2" min="0" step="0.01" placeholder="—" />
+                  </label>
+                  <label class="add-size-row__check">
+                    <input type="checkbox" name="inStock2" checked />
+                    <span>Available</span>
+                  </label>
+                </div>
+                <div class="add-size-row" data-size-row="3">
+                  <label class="add-size-row__field">
+                    <span class="add-size-row__label">Size (3)</span>
+                    <select name="size3">
+                      <option value="" selected>—</option>
+                      <option value="REGULAR">REGULAR — 450 ml</option>
+                      <option value="LARGE">LARGE — 600 ml</option>
+                      <option value="EXTRA_LARGE">EXTRA LARGE — 1 L</option>
+                    </select>
+                  </label>
+                  <div class="add-size-row__field add-temp-checks" role="group" aria-label="Temperature">
+                    <span class="add-size-row__label">Temp</span>
+                    <label><input type="checkbox" class="product-temp-hot" data-size-row="3" /> HOT</label>
+                    <label><input type="checkbox" class="product-temp-ice" data-size-row="3" /> ICE</label>
+                  </div>
+                  <label class="add-size-row__field">
+                    <span class="add-size-row__label">Price ($)</span>
+                    <input type="number" name="price3" min="0" step="0.01" placeholder="—" />
+                  </label>
+                  <label class="add-size-row__check">
+                    <input type="checkbox" name="inStock3" checked />
+                    <span>Available</span>
+                  </label>
+                </div>
+              </div>
               <label class="add-product-field add-product-field--full add-product-field--file">
                 <span>Product images</span>
                 <input type="file" name="productImages" accept="image/*" multiple required />
@@ -62,6 +148,7 @@
               </label>
             </div>
             <div class="add-product-actions">
+              <button type="button" class="add-product-cancel">Cancel</button>
               <button type="submit" class="btn-main add-product-submit">Save product</button>
             </div>
           </form>
@@ -88,57 +175,295 @@
           {
             productName: "Velvet Latte",
             productCategory: "COFFEE",
-            productPrice: 5.8,
             productDesc: "Silky espresso and milk.",
             productStatus: "PAUSE",
+            productSizes: [
+              { size: "REGULAR", price: 5.5, leftCount: 1, temperature: "HOT" },
+              { size: "LARGE", price: 6.2, leftCount: 1, temperature: "ICE" }
+            ],
             productImages: ["/img/default-product.jpg"]
           },
           {
             productName: "Citrus Juice",
             productCategory: "JUICE",
-            productPrice: 4.5,
             productDesc: "Fresh orange and yuzu blend.",
             productStatus: "PROCESS",
+            productSizes: [
+              { size: "LARGE", price: 4.5, leftCount: 1, temperature: "ICE" }
+            ],
             productImages: ["/img/default-product.jpg"]
           },
           {
             productName: "Açaí Smoothie",
             productCategory: "SMOOTHIE",
-            productPrice: 7.2,
             productDesc: "Berry-rich creamy smoothie.",
             productStatus: "DELETE",
+            productSizes: [
+              { size: "REGULAR", price: 6, leftCount: 1, temperature: "HOT" },
+              { size: "LARGE", price: 6.8, leftCount: 1, temperature: "HOT" },
+              { size: "EXTRA_LARGE", price: 7.5, leftCount: 0, temperature: "ICE" }
+            ],
             productImages: ["/img/default-product.jpg"]
           }
         ];
       %>
 
       <% productData.forEach(function(product, key) { %>
+        <% var imgs = []; %>
+        <% if (product.productImages && product.productImages.length) { %>
+          <% for (var pi = 0; pi < product.productImages.length && pi < 5; pi++) { %>
+            <% var u = String(product.productImages[pi] || ""); %>
+            <% imgs.push(u.startsWith("/") ? u : "/" + u); %>
+          <% } %>
+        <% } %>
+        <% if (!imgs.length) { imgs.push("/img/default-product.jpg"); } %>
+        <% var editUrls = []; %>
+        <% if (product.productImages && product.productImages.length) { %>
+          <% for (var ei = 0; ei < product.productImages.length && ei < 5; ei++) { %>
+            <% var eu = String(product.productImages[ei] || ""); %>
+            <% editUrls.push(eu.startsWith("/") ? eu : "/" + eu); %>
+          <% } %>
+        <% } %>
+        <% var volBySizeName = { REGULAR: "450 ml", LARGE: "600 ml", EXTRA_LARGE: "1 L", SET: "—" }; %>
+        <% var cardMinPrice = null; %>
+        <% if (product.productSizes && product.productSizes.length) { %>
+          <% product.productSizes.forEach(function (sz) { var p = Number(sz.price); if (!isNaN(p)) { cardMinPrice = cardMinPrice === null ? p : Math.min(cardMinPrice, p); } }); %>
+        <% } %>
+        <% if (cardMinPrice === null && typeof product.productPrice !== "undefined" && product.productPrice !== null) { cardMinPrice = Number(product.productPrice); } %>
         <article
           class="product-card"
           data-name="<%= product.productName || '' %>"
           data-category="<%= product.productCategory || '' %>"
         >
           <div class="media">
-            <img
-              src="<%= product.productImages && product.productImages.length
-                ? (product.productImages[0].startsWith('/') ? product.productImages[0] : '/' + product.productImages[0])
-                : '/img/default-product.jpg' %>"
-              alt="<%= product.productName || 'Product' %>"
-            />
+            <div class="media-carousel">
+              <% imgs.forEach(function(src, si) { %>
+                <img
+                  class="media-slide<%= si === 0 ? " is-active" : "" %>"
+                  src="<%= src %>"
+                  alt="<%= product.productName || "Product" %>"
+                  loading="<%= si === 0 ? "eager" : "lazy" %>"
+                />
+              <% }); %>
+              <% if (imgs.length > 1) { %>
+                <button type="button" class="media-nav media-nav-prev" aria-label="Previous image">
+                  <svg class="media-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                </button>
+                <button type="button" class="media-nav media-nav-next" aria-label="Next image">
+                  <svg class="media-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                </button>
+              <% } %>
+            </div>
             <span class="media-fallback" aria-hidden="true"></span>
           </div>
 
           <div class="card-body">
             <div class="line">
-              <h3><%= product.productName || 'Unnamed Product' %></h3>
-              <strong>$<%= typeof product.productPrice !== "undefined" ? product.productPrice : '0.00' %></strong>
+              <div class="card-meta-block">
+                <p class="card-meta-line card-meta-line--name"><span class="card-meta-line__k"></span> <span class="card-meta-line__v"><%= product.productName || "Unnamed product" %></span></p>
+                <p class="card-meta-line card-meta-line--category"><span class="card-meta-line__k"></span> <span class="card-meta-line__v"><%= (product.productCategory || "—").toString().toLowerCase() %></span></p>
+                <p class="card-meta-line card-meta-line--desc"><span class="card-meta-line__k"></span> <span class="card-meta-line__v"><%= product.productDesc || "—" %></span></p>
+                
+                <% if (product.productSizes && product.productSizes.length) { %>
+                <% var cardGroups = []; var gmap = {}; %>
+                <% product.productSizes.forEach(function (row) { %>
+                <%   var pfix = (row.price != null && row.price !== "" && !isNaN(Number(row.price))) ? Number(row.price).toFixed(2) : ""; %>
+                <%   var gkey = String(row.size || "") + "|" + pfix; %>
+                <%   if (!gmap[gkey]) { gmap[gkey] = { size: row.size, price: row.price, temps: [], leftCount: 0 }; cardGroups.push(gmap[gkey]); } %>
+                <%   var gg = gmap[gkey]; var tv = (row.temperature && String(row.temperature).toUpperCase()) || "HOT"; if (gg.temps.indexOf(tv) === -1) gg.temps.push(tv); if (row.leftCount !== 0) gg.leftCount = 1; %>
+                <% }); %>
+                <% cardGroups.forEach(function (g) { g.temps.sort(function (a, b) { var o = { HOT: 0, ICE: 1 }; return (o[a] !== undefined ? o[a] : 2) - (o[b] !== undefined ? o[b] : 2); }); }); %>
+                <ul class="card-size-list">
+                  <% cardGroups.forEach(function (G) { %>
+                  <% var volShow = volBySizeName[G.size] || "—"; %>
+                  <% var stockOk = G.leftCount !== 0; %>
+                  <% var priceShow = G.price != null && G.price !== "" && !isNaN(Number(G.price)) ? Number(G.price).toFixed(2) : "—"; %>
+                  <li class="card-size-list__item">
+                    <div class="card-size-list__row">
+                      <span class="card-size-list__main"><%= G.size %> · <%= volShow %></span>
+                      <span class="card-temp-badges">
+                        <% G.temps.forEach(function (tempRaw) { %>
+                        <% var tClass = tempRaw === "ICE" ? "ice" : "hot"; %>
+                        <span class="card-temp-badge card-temp-badge--<%= tClass %>"><%= tempRaw %></span>
+                        <% }); %>
+                      </span>
+                      <span class="card-size-list__price">$<%= priceShow %></span>
+                    </div>
+                    <span class="card-size-list__avail card-size-list__avail--<%= stockOk ? "yes" : "no" %>"><%= stockOk ? "In stock" : "Out of stock" %></span>
+                  </li>
+                  <% }); %>
+                </ul>
+                <% } else { %>
+                <% var legVol = ""; if (product.productVolume == 450) { legVol = "450 ml"; } else if (product.productVolume == 600) { legVol = "600 ml"; } else if (product.productVolume == 1) { legVol = "1 L"; } else if (product.productVolume != null && product.productVolume !== "") { legVol = String(product.productVolume); } else { legVol = "—"; } %>
+                <% var legSz = { REGULAR: "REGULAR", LARGE: "LARGE", EXTRA_LARGE: "EXTRA_LARGE", SET: "SET" }[product.productSize] || (product.productSize || "—"); %>
+                <ul class="card-size-list">
+                  <li class="card-size-list__item">
+                    <div class="card-size-list__row">
+                      <span class="card-size-list__main"><%= legSz %> · <%= legVol %></span>
+                    </div>
+                    <span class="card-size-list__avail card-size-list__avail--<%= product.productStatus === "PROCESS" ? "yes" : "no" %>"><%= product.productStatus === "PROCESS" ? "In stock" : "Out of stock" %></span>
+                  </li>
+                </ul>
+                <% } %>
+              </div>
+              <strong class="card-price-from">$<%= cardMinPrice !== null && !isNaN(cardMinPrice) ? Number(cardMinPrice).toFixed(2) : "0.00" %></strong>
             </div>
 
-            <p class="category"><%= product.productCategory || 'NO CATEGORY' %></p>
-            <p class="desc"><%= product.productDesc || 'No description available.' %></p>
-
             <div class="actions">
-  <button type="button">Edit</button>
+  <% if (product._id) { %>
+  <details class="product-edit-details">
+    <summary class="product-edit-summary">Edit</summary>
+    <div class="product-edit-shell">
+      <div class="product-edit-backdrop"></div>
+      <div class="product-edit-card">
+        <h2 class="product-edit-heading">Edit product</h2>
+        <form class="edit-product-form" data-product-id="<%= product._id %>">
+          <input type="hidden" name="temperature1" value="" />
+          <input type="hidden" name="temperature2" value="" />
+          <input type="hidden" name="temperature3" value="" />
+          <input type="hidden" name="temperature4" value="" />
+          <input type="hidden" name="temperature5" value="" />
+          <input type="hidden" name="temperature6" value="" />
+          <input type="hidden" name="size4" value="" />
+          <input type="hidden" name="size5" value="" />
+          <input type="hidden" name="size6" value="" />
+          <input type="hidden" name="price4" value="" />
+          <input type="hidden" name="price5" value="" />
+          <input type="hidden" name="price6" value="" />
+          <input type="checkbox" name="inStock4" class="product-hidden-post-slot" tabindex="-1" aria-hidden="true" />
+          <input type="checkbox" name="inStock5" class="product-hidden-post-slot" tabindex="-1" aria-hidden="true" />
+          <input type="checkbox" name="inStock6" class="product-hidden-post-slot" tabindex="-1" aria-hidden="true" />
+          <% var pes = (product.productSizes && product.productSizes.length) ? product.productSizes : []; %>
+          <% var e1 = pes[0] || {}; var e2 = pes[1] || {}; var e3 = pes[2] || {}; %>
+          <div class="add-product-fields edit-product-fields">
+            <label class="add-product-field add-product-field--full">
+              <span>Category</span>
+              <select name="productCategory" required>
+                <option value="COFFEE" <%= product.productCategory === "COFFEE" ? "selected" : "" %>>COFFEE</option>
+                <option value="NON_COFFEE" <%= product.productCategory === "NON_COFFEE" ? "selected" : "" %>>NON-COFFEE</option>
+                <option value="JUICE" <%= product.productCategory === "JUICE" ? "selected" : "" %>>JUICE</option>
+                <option value="SMOOTHIE" <%= product.productCategory === "SMOOTHIE" ? "selected" : "" %>>SMOOTHIE</option>
+                <option value="DESSERTS" <%= product.productCategory === "DESSERTS" ? "selected" : "" %>>DESSERTS</option>
+              </select>
+            </label>
+            <label class="add-product-field add-product-field--full">
+              <span>Product name</span>
+              <input type="text" name="productName" required autocomplete="off" value="<%= product.productName || "" %>" />
+            </label>
+            <div class="add-product-field add-product-field--full add-product-size-block edit-product-size-block">
+              <span>Sizes &amp; temperature</span>
+              <p class="add-product-hint">Each row: size, then <strong>HOT</strong> / <strong>ICE</strong>. Up to <strong>6 variants</strong> (3 rows × both temps). Rows 2–3: choose size first.</p>
+              <div class="add-size-row add-size-row--edit" data-size-row="1">
+                <label class="add-size-row__field">
+                  <span class="add-size-row__label">Size (1)</span>
+                  <select name="size1" required>
+                    <option value="REGULAR" <%= !e1.size || e1.size === "REGULAR" ? "selected" : "" %>>REGULAR — 450 ml</option>
+                    <option value="LARGE" <%= e1.size === "LARGE" ? "selected" : "" %>>LARGE — 600 ml</option>
+                    <option value="EXTRA_LARGE" <%= e1.size === "EXTRA_LARGE" ? "selected" : "" %>>EXTRA LARGE — 1 L</option>
+                  </select>
+                </label>
+                <div class="add-size-row__field add-temp-checks" role="group" aria-label="Temperature">
+                  <span class="add-size-row__label">Temp</span>
+                  <label><input type="checkbox" class="product-temp-hot" data-size-row="1" <%= e1.temperature === "HOT" ? "checked" : "" %> /> HOT</label>
+                  <label><input type="checkbox" class="product-temp-ice" data-size-row="1" <%= e1.temperature === "ICE" ? "checked" : "" %> /> ICE</label>
+                </div>
+                <label class="add-size-row__field">
+                  <span class="add-size-row__label">Price ($)</span>
+                  <input type="number" name="price1" min="0" step="0.01" required placeholder="0.00" value="<%= e1.price != null ? e1.price : "" %>" />
+                </label>
+                <label class="add-size-row__check">
+                  <input type="checkbox" name="inStock1" <%= e1.leftCount !== 0 ? "checked" : "" %> />
+                  <span>Available</span>
+                </label>
+              </div>
+              <div class="add-size-row add-size-row--edit" data-size-row="2">
+                <label class="add-size-row__field">
+                  <span class="add-size-row__label">Size (2)</span>
+                  <select name="size2">
+                    <option value="" <%= !e2.size ? "selected" : "" %>>—</option>
+                    <option value="REGULAR" <%= e2.size === "REGULAR" ? "selected" : "" %>>REGULAR — 450 ml</option>
+                    <option value="LARGE" <%= e2.size === "LARGE" ? "selected" : "" %>>LARGE — 600 ml</option>
+                    <option value="EXTRA_LARGE" <%= e2.size === "EXTRA_LARGE" ? "selected" : "" %>>EXTRA LARGE — 1 L</option>
+                  </select>
+                </label>
+                <div class="add-size-row__field add-temp-checks" role="group" aria-label="Temperature">
+                  <span class="add-size-row__label">Temp</span>
+                  <label><input type="checkbox" class="product-temp-hot" data-size-row="2" <%= e2.temperature === "HOT" ? "checked" : "" %> /> HOT</label>
+                  <label><input type="checkbox" class="product-temp-ice" data-size-row="2" <%= e2.temperature === "ICE" ? "checked" : "" %> /> ICE</label>
+                </div>
+                <label class="add-size-row__field">
+                  <span class="add-size-row__label">Price ($)</span>
+                  <input type="number" name="price2" min="0" step="0.01" placeholder="—" value="<%= e2.price != null ? e2.price : "" %>" />
+                </label>
+                <label class="add-size-row__check">
+                  <input type="checkbox" name="inStock2" <%= e2.leftCount !== 0 ? "checked" : "" %> />
+                  <span>Available</span>
+                </label>
+              </div>
+              <div class="add-size-row add-size-row--edit" data-size-row="3">
+                <label class="add-size-row__field">
+                  <span class="add-size-row__label">Size (3)</span>
+                  <select name="size3">
+                    <option value="" <%= !e3.size ? "selected" : "" %>>—</option>
+                    <option value="REGULAR" <%= e3.size === "REGULAR" ? "selected" : "" %>>REGULAR — 450 ml</option>
+                    <option value="LARGE" <%= e3.size === "LARGE" ? "selected" : "" %>>LARGE — 600 ml</option>
+                    <option value="EXTRA_LARGE" <%= e3.size === "EXTRA_LARGE" ? "selected" : "" %>>EXTRA LARGE — 1 L</option>
+                  </select>
+                </label>
+                <div class="add-size-row__field add-temp-checks" role="group" aria-label="Temperature">
+                  <span class="add-size-row__label">Temp</span>
+                  <label><input type="checkbox" class="product-temp-hot" data-size-row="3" <%= e3.temperature === "HOT" ? "checked" : "" %> /> HOT</label>
+                  <label><input type="checkbox" class="product-temp-ice" data-size-row="3" <%= e3.temperature === "ICE" ? "checked" : "" %> /> ICE</label>
+                </div>
+                <label class="add-size-row__field">
+                  <span class="add-size-row__label">Price ($)</span>
+                  <input type="number" name="price3" min="0" step="0.01" placeholder="—" value="<%= e3.price != null ? e3.price : "" %>" />
+                </label>
+                <label class="add-size-row__check">
+                  <input type="checkbox" name="inStock3" <%= e3.leftCount !== 0 ? "checked" : "" %> />
+                  <span>Available</span>
+                </label>
+              </div>
+            </div>
+            <label class="add-product-field add-product-field--full">
+              <span>Product description</span>
+              <textarea name="productDesc" rows="4" placeholder="Description"><%= product.productDesc || "" %></textarea>
+            </label>
+            <div class="add-product-field add-product-field--full">
+              <span class="edit-product-images-label">Product images</span>
+              <textarea name="existingImages" class="edit-existing-images-json" hidden aria-hidden="true"><%= JSON.stringify(editUrls) %></textarea>
+              <div class="edit-product-previews" data-edit-previews>
+                <% if (editUrls.length) { %>
+                <% editUrls.forEach(function (thumbUrl) { %>
+                <figure class="edit-product-thumb" data-edit-image-url="<%= thumbUrl %>">
+                  <img src="<%= thumbUrl %>" alt="" loading="lazy" />
+                  <button type="button" class="edit-product-thumb-remove" aria-label="Remove image">×</button>
+                </figure>
+                <% }); %>
+                <% } else { %>
+                <p class="edit-product-no-images" data-edit-empty-msg>No uploaded files</p>
+                <% } %>
+              </div>
+              <label class="add-product-field add-product-field--full add-product-field--file edit-new-images-label">
+                <span>Add Images</span>
+                <input type="file" name="newProductImages" accept="image/*" multiple />
+                <small class="add-product-hint"></small>
+              </label>
+            </div>
+          </div>
+          <div class="add-product-actions edit-product-actions">
+            <button type="button" class="product-edit-cancel">Cancel</button>
+            <button type="submit" class="btn-main add-product-submit">Save changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </details>
+  <% } else { %>
+  <button type="button" disabled>Edit</button>
+  <% } %>
+
+  
 
   <select
     class="spec-select new-product-status"
@@ -158,17 +483,4 @@
 </main>
 
 <script src="/js/products.js" defer></script>
-<script>
-(function () {
-  var cat = document.getElementById("add-product-category");
-  var coll = document.getElementById("add-product-collection");
-  if (!cat || !coll) return;
-  var map = { COFFEE: "COFFEE", NON_COFFEE: "NON_COFFEE", JUICE: "ADE", SMOOTHIE: "SMOOTHIE", DESSERTS: "DESSERT" };
-  function sync() {
-    var v = cat.value;
-    coll.value = map[v] || "OTHER";
-  }
-  cat.addEventListener("change", sync);
-})();
-</script>
 <%- include('includes/footer') %>

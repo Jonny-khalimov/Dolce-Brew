@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from "express";
+import path from "path";
 import { T } from "../libs/types/common";
 import MemberService from "../service.models/Member.service";
 import { AdminRequest, LoginInput, MemberInput } from "../libs/types/member";
@@ -42,7 +43,9 @@ adminController.processSignup = async (req: AdminRequest, res: Response) => {
       if(!file) throw new Errors (HttpCode.BAD_REQUEST,Message.SOMETHING_WENT_WRONG);
       
       const newMember: MemberInput = req.body;
-      newMember.memberImage = file?.path.replace(/\\/g,"/"); // for windows users
+      const uploadsRoot = path.join(process.cwd(), "uploads");
+      const rel = path.relative(uploadsRoot, file.path).replace(/\\/g, "/");
+      newMember.memberImage = "/uploads/" + rel;
       newMember.memberType = MemberType.ADMIN;
       const result = await memberService.processSignup(newMember);
       //SESSIONS AUTHENTICATION
@@ -79,7 +82,8 @@ adminController.processLogout = async (req: AdminRequest, res: Response) => {
    try {
       console.log("processLogout");
       req.session.destroy(function () {
-         res.redirect("/admin");
+      const message = ("CONFIRM:Are you sure you want to log out of your account?")
+      res.send(`<script> alert("${message}"); window.location.replace('/admin'); </script>`);
       });
    } catch (err) {
       console.log("Error on processLogout", err);

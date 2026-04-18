@@ -38,3 +38,8 @@ export enum ProductCategory {
   SMOOTHIE = "SMOOTHIE",
   DESSERTS = "DESSERTS",
 }
+
+export enum ProductTemperature {
+  HOT = "HOT",
+  ICE = "ICE",
+}

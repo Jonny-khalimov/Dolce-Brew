@@ -4,6 +4,19 @@ import adminController from "./controllers/admin.controller";
 import productController from "./controllers/product.controller";
 import makeUploader from "./libs/utils/uploader";
 
+const uploadNewProductImages = makeUploader("products").array("newProductImages", 5);
+function multipartNewProductImagesIfNeeded(
+    req: express.Request,
+    res: express.Response,
+    next: express.NextFunction
+) {
+    const ct = req.headers["content-type"] || "";
+    if (ct.includes("multipart/form-data")) {
+        return uploadNewProductImages(req, res, next);
+    }
+    next();
+}
+
 /** Admin**/
 routerAdmin.get("/", adminController.goHome);
 
@@ -37,6 +50,7 @@ routerAdmin
 
 .post("/product/:id",
      adminController.verifyAdmin,
+     multipartNewProductImagesIfNeeded,
     productController.updateChosenProduct
 );
     

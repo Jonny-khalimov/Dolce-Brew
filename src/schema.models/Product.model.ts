@@ -1,73 +1,80 @@
 import mongoose, { Schema } from "mongoose";
-import { ProductCategory, ProductCollection, ProductSize, ProductStatus, ProductVolume } from "../libs/enums/product.enum";
+import { ProductCategory, ProductCollection, ProductSize, ProductStatus, ProductTemperature, ProductVolume } from "../libs/enums/product.enum";
 
 const productSchema = new Schema(
     {
         productStatus: {
             type: String,
-            enum:ProductStatus,
-            default:ProductStatus.PROCESS,
+            enum: ProductStatus,
+            default: ProductStatus.PROCESS,
         },
 
         productCollection: {
             type: String,
-            enum:ProductCollection,
-            required:true
+            enum: ProductCollection,
+            required: true
         },
 
         productCategory: {
-        type: String,
-        enum: ProductCategory,
-        required: true,
-},
+            type: String,
+            enum: ProductCategory,
+            required: true,
+        },
 
         productName: {
-            type:String,
-            required:true,
-        },
-
-        productPrice: {
-            type:Number,
-            required:true,
-        },
-
-        productLeftCount: {
-            type:Number,
-            required:true,
-        },
-
-        productSize: {
             type: String,
-            enum:ProductSize,
-            default:ProductSize.REGULAR,
+            required: true,
         },
+
+        productSizes: [
+            {
+                size: {
+                    type: String,
+                    enum: Object.values(ProductSize),
+                    required: true,
+                },
+                price: {
+                    type: Number,
+                    required: true,
+                },
+                leftCount: {
+                    type: Number,
+                    required: false,
+                },
+                temperature: {
+  type: String,
+  enum: Object.values(ProductTemperature),
+  required: true,
+},
+            },
+        ],
 
         productVolume: {
             type: Number,
-            enum:ProductVolume,
-            default:ProductVolume.REGULAR,
+            enum: ProductVolume,
+            default: ProductVolume.REGULAR,
         },
 
         productDesc: {
-            type:String,
+            type: String,
         },
 
         productImages: {
             type: [String],
-            default:[]
+            default: []
         },
 
         productViews: {
-            type:Number,
+            type: Number,
             default: 0,
         },
     },
-    {timestamps: true}
+    { timestamps: true }
 );
 
 productSchema.index(
-    {productName:1, productSize:1, productVolume:1},
-    {unique:true}
+    { productName: 1, productSize: 1, productVolume: 1 },
+    { unique: true }
 );
 
-export default mongoose.model("Products",productSchema);
+export default mongoose.model("Products", productSchema);

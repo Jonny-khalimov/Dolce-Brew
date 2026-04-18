@@ -7,6 +7,16 @@
 }) %>
 
 <main class="users-page">
+  <% function memberImageUrl(raw) {
+       if (!raw) return "/img/default-user.png";
+       var s = String(raw).replace(/\\/g, "/");
+       if (s.indexOf("http://") === 0 || s.indexOf("https://") === 0) return s;
+       if (s.indexOf("/img/") === 0 || s.indexOf("/images/") === 0) return s;
+       if (s.indexOf("/uploads/") === 0) return s;
+       var m = s.indexOf("members/");
+       if (m !== -1) return "/uploads/" + s.slice(m);
+       return "/uploads/members/" + s.replace(/^\/+/, "");
+     } %>
   <% const isMember = typeof member !== "undefined" && member; %>
   <% if (!isMember) { %>
     <section class="guard-card">
@@ -39,22 +49,27 @@
                 { memberNick: "shift_leo", memberPhone: "+1 646 555 0144", memberStatus: "INVITED", memberImage: "/images/default-user.png" }
               ]; %>
           <% userData.forEach(function(user) { %>
-            <tr data-search="<%= ((user.memberNick || '') + ' ' + (user.memberPhone || '')).toLowerCase() %>">
+            <tr
+              data-search="<%= ((user.memberNick || '') + ' ' + (user.memberPhone || '')).toLowerCase() %>"
+              <% if (user._id) { %>data-member-id="<%= user._id %>"<% } %>
+            >
               <td>
   <span class="avatar-wrap">
    <img
-  src="<%= member.memberImage ? '/uploads/members/' + member.memberImage : '/img/default-user.png' %>"
+  src="<%= memberImageUrl(user.memberImage) %>"
   alt="user"
 />
   </span>
 </td>
               <td><%= user.memberNick || '-' %></td>
               <td><%= user.memberPhone || '-' %></td>
-              <td><span class="status"><%= user.memberStatus || 'ACTIVE' %></span></td>
+              <td>
+                <span class="status status--<%= String(user.memberStatus || 'ACTIVE').toLowerCase() %>"><%= user.memberStatus || 'ACTIVE' %></span>
+              </td>
               <td class="actions">
-                <button type="button">View</button>
-                <button type="button">Edit</button>
-                <button type="button" class="danger">Delete</button>
+                <button type="button" class="user-action-btn" data-member-status="ACTIVE">ACTIVE</button>
+                <button type="button" class="user-action-btn" data-member-status="BLOCK">BLOCK</button>
+                <button type="button" class="user-action-btn user-action-btn--danger" data-member-status="DELETE">DELETE</button>
               </td>
             </tr>
           <% }) %>

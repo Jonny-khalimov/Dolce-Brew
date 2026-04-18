@@ -1,6 +1,7 @@
 import Errors, { Message } from "../libs/error";
 import { Product, ProductInput, ProductUpdateInput } from "../libs/types/product";
 import ProductModel from "../schema.models/Product.model";
+import { ProductStatus } from "../libs/enums/product.enum";
 import { HttpCode } from "../libs/error";
 import { shapeIntoMongooseObjectId } from "../libs/config";
 
@@ -16,8 +17,9 @@ class ProductService {
     /** BSSR */
 
     public async getAllProducts():Promise<Product[]> {
-       
-       const result = await this.productModel.find().exec();
+       const result = await this.productModel
+        .find({ productStatus: { $ne: ProductStatus.DELETE } })
+        .exec();
     if(!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
        return result;
        }
