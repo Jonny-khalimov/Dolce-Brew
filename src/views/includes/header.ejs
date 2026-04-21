@@ -31,7 +31,7 @@
         <% } else { %>
           <a class="nav-link <%= currentPage === 'products' ? 'is-active' : '' %>" href="/admin/product/all">Products</a>
           <a class="nav-link <%= currentPage === 'users' ? 'is-active' : '' %>" href="/admin/user/all">Users</a>
-          <a class="nav-link nav-logout" href="/admin/logout">Logout</a>
+          <a class="nav-link nav-logout" href="/admin/logout" onclick="return confirm('Are you sure you want to log out?')">Logout</a>
         <% } %>
       </nav>
     </header>
