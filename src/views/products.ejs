@@ -76,6 +76,7 @@
                       <option value="REGULAR">REGULAR — 450 ml</option>
                       <option value="LARGE">LARGE — 600 ml</option>
                       <option value="EXTRA_LARGE">EXTRA LARGE — 1 L</option>
+                      <option value="SCOOP">SCOOP — 80 gr</option>
                     </select>
                   </label>
                   <div class="add-size-row__field add-temp-checks" role="group" aria-label="Temperature">
@@ -100,6 +101,7 @@
                       <option value="REGULAR">REGULAR — 450 ml</option>
                       <option value="LARGE">LARGE — 600 ml</option>
                       <option value="EXTRA_LARGE">EXTRA LARGE — 1 L</option>
+                      <option value="SCOOP">SCOOP — 80 gr</option>
                     </select>
                   </label>
                   <div class="add-size-row__field add-temp-checks" role="group" aria-label="Temperature">
@@ -124,6 +126,7 @@
                       <option value="REGULAR">REGULAR — 450 ml</option>
                       <option value="LARGE">LARGE — 600 ml</option>
                       <option value="EXTRA_LARGE">EXTRA LARGE — 1 L</option>
+                      <option value="SCOOP">SCOOP — 80 gr</option>
                     </select>
                   </label>
                   <div class="add-size-row__field add-temp-checks" role="group" aria-label="Temperature">
@@ -224,7 +227,7 @@
             <% editUrls.push(eu.startsWith("/") ? eu : "/" + eu); %>
           <% } %>
         <% } %>
-        <% var volBySizeName = { REGULAR: "450 ml", LARGE: "600 ml", EXTRA_LARGE: "1 L", SET: "—" }; %>
+        <% var volBySizeName = { REGULAR: "450 ml", LARGE: "600 ml", EXTRA_LARGE: "1 L", SET: "—", SCOOP: "80 gr" }; %>
         <% var cardMinPrice = null; %>
         <% if (product.productSizes && product.productSizes.length) { %>
           <% product.productSizes.forEach(function (sz) { var p = Number(sz.price); if (!isNaN(p)) { cardMinPrice = cardMinPrice === null ? p : Math.min(cardMinPrice, p); } }); %>
@@ -281,12 +284,14 @@
                   <li class="card-size-list__item">
                     <div class="card-size-list__row">
                       <span class="card-size-list__main"><%= G.size %> · <%= volShow %></span>
+                      <% if (String(product.productCategory || "").toUpperCase() !== "DESSERTS") { %>
                       <span class="card-temp-badges">
                         <% G.temps.forEach(function (tempRaw) { %>
                         <% var tClass = tempRaw === "ICE" ? "ice" : "hot"; %>
                         <span class="card-temp-badge card-temp-badge--<%= tClass %>"><%= tempRaw %></span>
                         <% }); %>
                       </span>
+                      <% } %>
                       <span class="card-size-list__price">$<%= priceShow %></span>
                     </div>
                     <span class="card-size-list__avail card-size-list__avail--<%= stockOk ? "yes" : "no" %>"><%= stockOk ? "In stock" : "Out of stock" %></span>
@@ -294,8 +299,8 @@
                   <% }); %>
                 </ul>
                 <% } else { %>
-                <% var legVol = ""; if (product.productVolume == 450) { legVol = "450 ml"; } else if (product.productVolume == 600) { legVol = "600 ml"; } else if (product.productVolume == 1) { legVol = "1 L"; } else if (product.productVolume != null && product.productVolume !== "") { legVol = String(product.productVolume); } else { legVol = "—"; } %>
-                <% var legSz = { REGULAR: "REGULAR", LARGE: "LARGE", EXTRA_LARGE: "EXTRA_LARGE", SET: "SET" }[product.productSize] || (product.productSize || "—"); %>
+                <% var legVol = ""; if (product.productVolume == 450) { legVol = "450 ml"; } else if (product.productVolume == 600) { legVol = "600 ml"; } else if (product.productVolume == 1) { legVol = "1 L"; } else if (product.productVolume == 80) { legVol = "80 gr"; } else if (product.productVolume != null && product.productVolume !== "") { legVol = String(product.productVolume); } else { legVol = "—"; } %>
+                <% var legSz = { REGULAR: "REGULAR", LARGE: "LARGE", EXTRA_LARGE: "EXTRA_LARGE", SET: "SET", SCOOP: "SCOOP" }[product.productSize] || (product.productSize || "—"); %>
                 <ul class="card-size-list">
                   <li class="card-size-list__item">
                     <div class="card-size-list__row">
@@ -360,6 +365,7 @@
                     <option value="REGULAR" <%= !e1.size || e1.size === "REGULAR" ? "selected" : "" %>>REGULAR — 450 ml</option>
                     <option value="LARGE" <%= e1.size === "LARGE" ? "selected" : "" %>>LARGE — 600 ml</option>
                     <option value="EXTRA_LARGE" <%= e1.size === "EXTRA_LARGE" ? "selected" : "" %>>EXTRA LARGE — 1 L</option>
+                    <option value="SCOOP" <%= e1.size === "SCOOP" ? "selected" : "" %>>SCOOP — 80 gr</option>
                   </select>
                 </label>
                 <div class="add-size-row__field add-temp-checks" role="group" aria-label="Temperature">
@@ -384,6 +390,7 @@
                     <option value="REGULAR" <%= e2.size === "REGULAR" ? "selected" : "" %>>REGULAR — 450 ml</option>
                     <option value="LARGE" <%= e2.size === "LARGE" ? "selected" : "" %>>LARGE — 600 ml</option>
                     <option value="EXTRA_LARGE" <%= e2.size === "EXTRA_LARGE" ? "selected" : "" %>>EXTRA LARGE — 1 L</option>
+                    <option value="SCOOP" <%= e2.size === "SCOOP" ? "selected" : "" %>>SCOOP — 80 gr</option>
                   </select>
                 </label>
                 <div class="add-size-row__field add-temp-checks" role="group" aria-label="Temperature">
@@ -408,6 +415,7 @@
                     <option value="REGULAR" <%= e3.size === "REGULAR" ? "selected" : "" %>>REGULAR — 450 ml</option>
                     <option value="LARGE" <%= e3.size === "LARGE" ? "selected" : "" %>>LARGE — 600 ml</option>
                     <option value="EXTRA_LARGE" <%= e3.size === "EXTRA_LARGE" ? "selected" : "" %>>EXTRA LARGE — 1 L</option>
+                    <option value="SCOOP" <%= e3.size === "SCOOP" ? "selected" : "" %>>SCOOP — 80 gr</option>
                   </select>
                 </label>
                 <div class="add-size-row__field add-temp-checks" role="group" aria-label="Temperature">

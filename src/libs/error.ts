@@ -17,7 +17,8 @@ export enum Message {
   USED_NICK_PHONE = "This nickname or phone number is already used!",
   NO_MEMBER_NICK = "No member with this nickname is found!",
   WRONG_PASSWORD = "Wrong password , please try again!",
-  NOT_AUTHENTICATED = "You are not authenticated, Please login first"
+  NOT_AUTHENTICATED = "You are not authenticated, Please login first",
+  TOEKN_CREATION_FAILED = "Token creation failed, Please try again",
 }
 
 class Errors extends Error {

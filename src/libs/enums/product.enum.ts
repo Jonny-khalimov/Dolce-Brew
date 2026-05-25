@@ -2,13 +2,15 @@ export enum ProductSize {
     REGULAR = "REGULAR",
     LARGE = "LARGE",
     EXTRA_LARGE = "EXTRA_LARGE",
-    SET = "SET"  // (COFFEE+DESSERT ) 
+    SET = "SET" , // (COFFEE+DESSERT ) 
+    SCOOP = "SCOOP" 
 }
 
 export enum ProductVolume {
     REGULAR = 450,
     LARGE = 600,
-    EXTRA_LARGE = 1
+    EXTRA_LARGE = 1,
+    SCOOP = 80
     // REGULAR (350–450 ml)
     // LARGE (500-600 ml)
     // EXTRA LARGE (700 ml - 1 LITER)

@@ -153,6 +153,16 @@ var MAX_VARIANT_SLOTS = 6;
 })();
 
 (function () {
+  function formCategoryIsDesserts(form) {
+    var cat = form.elements["productCategory"];
+    return cat && String(cat.value || "").toUpperCase() === "DESSERTS";
+  }
+
+  /** SCOOP (and category DESSERTS) may omit HOT/ICE; API still needs a temp — we store HOT. */
+  function sizeUsesDefaultTempWhenNoChecks(size) {
+    return String(size || "").toUpperCase() === "SCOOP";
+  }
+
   function flattenProductSizeVariants(form) {
     var slots = [];
     var i;
@@ -174,10 +184,6 @@ var MAX_VARIANT_SLOTS = 6;
         }
         continue;
       }
-      if (!hotOn && !iceOn) {
-        alert("Row " + i + ": choose HOT and/or ICE.");
-        return false;
-      }
       var rawPrice = priceEl.value;
       if (rawPrice === undefined || rawPrice === "") {
         alert("Row " + i + ": enter a price.");
@@ -189,11 +195,22 @@ var MAX_VARIANT_SLOTS = 6;
         return false;
       }
       var inStock = stockEl && stockEl.checked;
+
+      var useDefaultTemp =
+        !hotOn && !iceOn && (formCategoryIsDesserts(form) || sizeUsesDefaultTempWhenNoChecks(size));
+      if (useDefaultTemp) {
+        slots.push({ size: size, temperature: "HOT", price: String(rawPrice), inStock: inStock });
+        continue;
+      }
+      if (!hotOn && !iceOn) {
+        alert("Row " + i + ": choose HOT and/or ICE.");
+        return false;
+      }
       if (hotOn) slots.push({ size: size, temperature: "HOT", price: String(rawPrice), inStock: inStock });
       if (iceOn) slots.push({ size: size, temperature: "ICE", price: String(rawPrice), inStock: inStock });
     }
     if (slots.length === 0) {
-      alert("Add at least one size with HOT and/or ICE.");
+      alert("Add at least one size with a price (HOT/ICE for drinks; optional for DESSERTS or SCOOP).");
       return false;
     }
     if (slots.length > MAX_VARIANT_SLOTS) {

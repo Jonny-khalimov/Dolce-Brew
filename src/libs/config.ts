@@ -1,3 +1,5 @@
+export const  AUTH_DURATION = 24;
+
 export const MORGAN_FORMAT = `:method :url :response-time [:status] \n`;
 
 import mongoose from "mongoose";

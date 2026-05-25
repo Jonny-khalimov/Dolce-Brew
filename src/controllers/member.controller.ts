@@ -3,18 +3,22 @@ import { T } from "../libs/types/common";
 import { LoginInput, Member, MemberInput } from "../libs/types/member";
 import MemberService from "../service.models/Member.service";
 import Errors from "../libs/error";
+import AuthService from "../service.models/Auth.service";
 
 const  memberService = new MemberService()
 
 const memberController: T = {};
+const authService = new AuthService();
 // For React
 
 memberController.signup =  async (req:Request, res:Response) => {
    try{
-    console.log("signup");
+    console.log("signup", req.body);
     const input:MemberInput = req.body,
-     result:Member = await memberService.signup(input);
+     result:Member = await memberService.signup(input),
      //TODO TOKENS
+     token = await authService.createToken(result);
+     console.log("token=>", token);
    
      res.json({member:result});
    }catch(err){
@@ -28,9 +32,12 @@ memberController.login = async (req:Request, res:Response) => {
    try{
     console.log("login");
     const input: LoginInput = req.body,
-      result:Member = await memberService.login(input);
+      result:Member = await memberService.login(input),
       //TODO TOKENS
+       token = await authService.createToken(result);
+     console.log("token=>", token);
    
+      
     res.json({member:result});
 
    }catch(err){
