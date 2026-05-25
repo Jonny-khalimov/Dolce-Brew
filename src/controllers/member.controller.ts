@@ -2,8 +2,9 @@ import  {Request,Response} from "express";
 import { T } from "../libs/types/common";
 import { LoginInput, Member, MemberInput } from "../libs/types/member";
 import MemberService from "../service.models/Member.service";
-import Errors from "../libs/error";
+import Errors, { HttpCode } from "../libs/error";
 import AuthService from "../service.models/Auth.service";
+import { AUTH_DURATION } from "../libs/config";
 
 const  memberService = new MemberService()
 
@@ -18,9 +19,13 @@ memberController.signup =  async (req:Request, res:Response) => {
      result:Member = await memberService.signup(input),
      //TODO TOKENS
      token = await authService.createToken(result);
-     console.log("token=>", token);
+     
+     res.cookie("access_token", token, {
+         maxAge: AUTH_DURATION * 3600 * 1000, 
+         httpOnly: false,
+       });
    
-     res.json({member:result});
+    res.status (HttpCode.CREATED).json({member:result, access_token:token});
    }catch(err){
     console.log("Error on signup", err);
     if(err instanceof Errors) res.status(err.code).json(err);
@@ -35,10 +40,13 @@ memberController.login = async (req:Request, res:Response) => {
       result:Member = await memberService.login(input),
       //TODO TOKENS
        token = await authService.createToken(result);
-     console.log("token=>", token);
-   
+     
+       res.cookie("access_token", token, {
+         maxAge: AUTH_DURATION * 3600 * 1000, 
+         httpOnly: false,
+       });
       
-    res.json({member:result});
+    res.status (HttpCode.OK).json({member:result, access_token:token});
 
    }catch(err){
     console.log("Error on login", err);
