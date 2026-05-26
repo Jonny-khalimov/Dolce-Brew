@@ -3,14 +3,55 @@ import path from "path";
 import { T } from "../libs/types/common";
 import Errors, { HttpCode, Message } from "../libs/error";
 import ProductService from "../service.models/Product.service";
-import { AdminRequest } from "../libs/types/member";
-import { ProductInput, ProductUpdateInput, ProductSizeUnit } from "../libs/types/product";
-import { ProductSize, ProductTemperature } from "../libs/enums/product.enum";
+import { AdminRequest, ExtendedRequest } from "../libs/types/member";
+import { ProductInput, ProductUpdateInput, ProductSizeUnit, ProductInquiry } from "../libs/types/product";
+import { ProductCollection, ProductSize, ProductTemperature } from "../libs/enums/product.enum";
 
 
 
 const productService = new ProductService()
 const productController: T = {};
+
+/**SPA */
+productController.getProducts= async(req: Request, res: Response) => {
+  try {
+    console.log("getProducts");
+    const {page,limit,order,productCollection,search} = req.query;
+    const inquiry: ProductInquiry = {
+      order:String(order),
+      page:Number(page),
+      limit:Number(limit),
+    };
+    if(productCollection) {
+      inquiry.productCollection = productCollection as ProductCollection;
+    }
+    if(search) inquiry.search = String(search);
+
+    const result= await productService.getProducts(inquiry);
+    
+    res.status(HttpCode.OK).json(result);
+  } catch (err) {
+    console.log("Error, getProducts:", err);
+    if (err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standard.code).json(Errors.standard);
+  }
+};
+
+productController.getProduct = async (req:ExtendedRequest , res:Response) => {
+   try {
+    console.log("getProduct");
+    const { id } = req.params;
+    console.log("req.member:", req.member);
+    const memberId = req.member?._id ?? null,
+    result = await productService.getProduct(memberId, id as string);
+    
+    res.status(HttpCode.OK).json(result);
+  } catch (err) {
+    console.log("Error, getProduct:", err);
+    if (err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standard.code).json(Errors.standard);
+  }
+}
 
 function productSizesFromBody(body: Record<string, unknown>): ProductSizeUnit[] {
   const rows: ProductSizeUnit[] = [];

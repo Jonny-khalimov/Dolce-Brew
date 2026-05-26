@@ -1,18 +1,97 @@
 import Errors, { Message } from "../libs/error";
-import { Product, ProductInput, ProductUpdateInput } from "../libs/types/product";
+import { Product, ProductInput, ProductInquiry, ProductUpdateInput } from "../libs/types/product";
 import ProductModel from "../schema.models/Product.model";
 import { ProductStatus } from "../libs/enums/product.enum";
 import { HttpCode } from "../libs/error";
 import { shapeIntoMongooseObjectId } from "../libs/config";
+import ViewService from "./View.service";
+import { ObjectId } from "mongoose";
+import { T } from "../libs/types/common";
+import { ViewGroup } from "../libs/enums/view.enum";
+import { ViewInput } from "../libs/types/view";
 
 class ProductService {
     private readonly productModel;
+    public viewservice;
 
     constructor() {
         this.productModel = ProductModel;
+        this.viewservice = new ViewService();
     }
 
     /** SPA */
+
+    public async getProducts(inquiry: ProductInquiry): Promise<Product[]> {
+        const match: T = { productStatus: ProductStatus.PROCESS };
+
+        if (inquiry.productCollection)
+            match.productCollection = inquiry.productCollection;
+        if (inquiry.search) {
+            match.productName = { $regex: new RegExp(inquiry.search, "i") };
+        }
+
+        const sort: T =
+            inquiry.order === "productPrice"
+                ? { [inquiry.order]: 1 }
+                : { [inquiry.order]: -1 };
+
+        const result = await this.productModel
+            .aggregate([
+                { $match: match },
+                { $sort: sort },
+                { $skip: (inquiry.page * 1 - 1) * inquiry.limit },
+                { $limit: inquiry.limit * 1 },
+            ])
+            .exec();
+
+        if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
+
+        return result;
+    }
+
+     public async getProduct(
+        memberId: ObjectId | null,
+        id: string
+    ): Promise<Product> {
+        const productId = shapeIntoMongooseObjectId(id);
+
+        let result = await this.productModel
+            .findOne({
+                _id: productId,
+                productStatus: ProductStatus.PROCESS,
+            })
+            .exec();
+
+        if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
+
+        if (memberId) {
+            // Check  Existence
+            const input: ViewInput = {
+                memberId: memberId,
+                viewRefId: productId,
+                viewGroup: ViewGroup.PRODUCT,
+            };
+            const existView = await this.viewservice.checkViewExistence(input);
+
+            // Insert  View 
+            console.log("exist:", !! existView);
+            if (!existView) {
+                console.log("PLanning insert new view");
+                await this.viewservice.insertMemberView(input);
+
+                // Increase  Count
+                result = await this.productModel
+                    .findByIdAndUpdate(
+                        productId,
+                        { $inc: { productViews: +1 } },
+                        { new: true }
+                    )
+                    .exec();
+
+            }
+        }
+        return result;
+    }
 
     /** BSSR */
 

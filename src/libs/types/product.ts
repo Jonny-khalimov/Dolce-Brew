@@ -6,24 +6,24 @@ export interface Product{
     productStatus:ProductStatus;
     productCollection:ProductCollection;
     productCategory: ProductCategory;
-    productName:String;
+    productName:string;
     productSizes: ProductSizeUnit[];
     productVolume:ProductVolume;
-    productDesc?:String;
-    productImages:String[];
-    productViews:Number;
+    productDesc?:string;
+    productImages:string[];
+    productViews:number;
 }
 
 export interface ProductInput {
     productStatus?:ProductStatus;
     productCollection?:ProductCollection;
     productCategory: ProductCategory;
-    productName:String;
+    productName:string;
     productSizes: ProductSizeUnit[];
     productVolume?:ProductVolume;
-    productDesc?:String;
-    productImages?:String[];
-    productViews?:Number;
+    productDesc?:string;
+    productImages?:string[];
+    productViews?:number;
 }
 
 export interface ProductUpdateInput {
@@ -31,18 +31,26 @@ export interface ProductUpdateInput {
     productStatus?:ProductStatus;
     productCollection?:ProductCollection;
     productCategory?: ProductCategory;
-    productName?:String;
+    productName?:string;
     productSizes?: ProductSizeUnit[];
     productVolume?:ProductVolume;
-    productDesc?:String;
-    productImages?:String[];
-    productViews?:Number;
+    productDesc?:string;
+    productImages?:string[];
+    productViews?:number;
 }
 
 export interface ProductSizeUnit {
   size: ProductSize;
   temperature: ProductTemperature;
-  price: Number;
-  leftCount?: Number;
+  price: number;
+  leftCount?: number;
+}
+
+export interface ProductInquiry {
+    order:string,
+    page:number,
+    limit:number,
+    productCollection?: ProductCollection,
+    search?: string;
 }
 
