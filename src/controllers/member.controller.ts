@@ -121,6 +121,18 @@ memberController.getTopUsers = async (req:Request, res:Response) =>{
   } 
 }
 
+memberController.getActiveBrewers = async (req: Request, res: Response) => {
+  try {
+    console.log("getActiveBrewers");
+    const result = await memberService.getActiveBrewers();
+    res.status(HttpCode.OK).json(result);
+  } catch (err) {
+    console.log("Error, getActiveBrewers:", err);
+    if (err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standard.code).json(Errors.standard);
+  }
+};
+
 memberController.verifyAuth = async(req: ExtendedRequest, res: Response, next:NextFunction) => {
   try {
     const token = req.cookies["accessToken"];

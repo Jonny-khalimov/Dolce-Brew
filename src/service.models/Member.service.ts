@@ -95,6 +95,21 @@ class MemberService {
         return result;
     }
 
+    public async getActiveBrewers(): Promise<Member[]> {
+        const result = await this.memberModel
+            .aggregate([
+                {
+                    $match: {
+                        memberStatus: MemberStatus.ACTIVE,
+                        memberType: MemberType.USER,
+                    },
+                },
+                { $sample: { size: 4 } },
+            ])
+            .exec();
+        return result;
+    }
+
     public async addUserPoint(member: Member, point: number): Promise<Member> {
         const memberId = shapeIntoMongooseObjectId(member._id);
 
