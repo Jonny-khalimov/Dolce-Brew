@@ -8,10 +8,11 @@ import cookieParser from 'cookie-parser';
 
 import session from 'express-session';
 import ConnectMongoDB from 'connect-mongodb-session';
+import { mongoUrl, sessionSecret } from './libs/env';
 
 const MongoDBStore = ConnectMongoDB(session);
 const store = new MongoDBStore({
-    uri: String (process.env.MONGO_URL),
+    uri: mongoUrl,
     collection: 'sessions',
 });
 
@@ -27,7 +28,7 @@ app.use(cookieParser());
 /** SESSIONS **/
 app.use(
     session({
-        secret:String (process.env.SESSION_SECRET),
+        secret: sessionSecret,
         cookie: {maxAge:1000*3600*6}, //3hrs 
         store:store,
         resave:false,

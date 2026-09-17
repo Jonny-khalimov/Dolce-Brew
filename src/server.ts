@@ -1,18 +1,16 @@
-import dotenv from  'dotenv';
-dotenv.config();
-import mongoose from "mongoose";
-import app from "./app";
+import { mongoUrl, port } from './libs/env';
+import mongoose from 'mongoose';
+import app from './app';
 
 mongoose
-.connect(process.env.MONGO_URL as string, {})
-.then((data)=> {
-    console.log("MongoDB connected successfully");
-    const PORT = process.env.PORT || 3003;
-    app.listen(PORT, function (){
-        console.info(`Server is running on port: ${PORT}`);
-        console.info(`Admin project on http://localhost:${PORT}/admin\n`);
+    .connect(mongoUrl, {})
+    .then(() => {
+        console.log('MongoDB connected successfully');
+        app.listen(port, '0.0.0.0', () => {
+            console.log(`Server is running on port: ${port}`);
+        });
     })
-})
-.catch((err)=> console.log("Error on connecting to MongoDB", err));
-
-
+    .catch((err) => {
+        console.error('Error on connecting to MongoDB', err);
+        process.exit(1);
+    });
