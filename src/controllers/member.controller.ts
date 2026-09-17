@@ -4,7 +4,7 @@ import { ExtendedRequest, LoginInput, Member, MemberInput, MemberUpdateInput } f
 import MemberService from "../service.models/Member.service";
 import Errors, { HttpCode, Message } from "../libs/error";
 import AuthService from "../service.models/Auth.service";
-import { AUTH_DURATION } from "../libs/config";
+import { authCookieOptions } from "../libs/authCookie";
 
 const memberService = new MemberService()
 
@@ -32,10 +32,7 @@ memberController.signup = async (req: Request, res: Response) => {
          //TODO TOKENS
          token = await authService.createToken(result);
 
-      res.cookie("access_token", token, {
-         maxAge: AUTH_DURATION * 3600 * 1000,
-         httpOnly: false,
-      });
+      res.cookie("accessToken", token, authCookieOptions());
 
       res.status(HttpCode.CREATED).json({ member: result, access_token: token });
    } catch (err) {
@@ -53,10 +50,7 @@ memberController.login = async (req: Request, res: Response) => {
          //TODO TOKENS
          token = await authService.createToken(result);
 
-      res.cookie("access_token", token, {
-         maxAge: AUTH_DURATION * 3600 * 1000,
-         httpOnly: false,
-      });
+      res.cookie("accessToken", token, authCookieOptions());
 
       res.status(HttpCode.OK).json({ member: result, access_token: token });
 
@@ -70,7 +64,8 @@ memberController.login = async (req: Request, res: Response) => {
 memberController.logout = (req: ExtendedRequest, res: Response) => {
   try {
     console.log("logout");
-    res.cookie("accessToken", null, { maxAge: 0, httpOnly: true });
+    res.clearCookie("accessToken", authCookieOptions());
+    res.clearCookie("access_token", authCookieOptions());
     res.status(HttpCode.OK).json({ logout: true });
   } catch (err) {
     console.log("Error, logout:", err);

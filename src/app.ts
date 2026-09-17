@@ -1,5 +1,6 @@
 import express from 'express';
 import path from 'path';
+import cors from 'cors';
 import router from './router';
 import routerAdmin from './router-admin';
 import morgan from 'morgan';
@@ -8,7 +9,7 @@ import cookieParser from 'cookie-parser';
 
 import session from 'express-session';
 import ConnectMongoDB from 'connect-mongodb-session';
-import { mongoUrl, sessionSecret } from './libs/env';
+import { allowedOrigins, isProduction, mongoUrl, sessionSecret } from './libs/env';
 
 const MongoDBStore = ConnectMongoDB(session);
 const store = new MongoDBStore({
@@ -18,6 +19,21 @@ const store = new MongoDBStore({
 
 /** ENTRANCE **/
 const app = express();
+app.set('trust proxy', 1);
+
+app.use(cors({
+    origin(origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+            return;
+        }
+        callback(new Error('Not allowed by CORS'));
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+}));
+
 app.use(express.static(path.join(__dirname, "public")));
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 app.use(express.urlencoded({extended: true}));
@@ -29,10 +45,16 @@ app.use(cookieParser());
 app.use(
     session({
         secret: sessionSecret,
-        cookie: {maxAge:1000*3600*6}, //3hrs 
-        store:store,
-        resave:false,
-        saveUninitialized:true
+        cookie: {
+            maxAge: 1000 * 3600 * 6,
+            httpOnly: true,
+            secure: isProduction,
+            sameSite: isProduction ? 'none' : 'lax',
+        },
+        store,
+        resave: false,
+        saveUninitialized: true,
+        proxy: isProduction,
     })
 );
 
