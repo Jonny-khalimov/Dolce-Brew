@@ -1,12 +1,13 @@
 import path from "path";
 import multer from "multer";
 import { v4 } from "uuid";
+import { uploadSubdir } from "../upload-paths";
 
 /** MULTER IMAGE UPLOADER **/
-function getTargetImageStorage(address: any) {
+function getTargetImageStorage(address: string) {
   return multer.diskStorage({
     destination: function (req, file, cb) {
-      cb (null,path.join (__dirname,`../../../uploads/${address}`));
+      cb(null, uploadSubdir(address));
     },
     filename: function (req, file, cb) {
       const extension = path.parse(file.originalname).ext;

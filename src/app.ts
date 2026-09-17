@@ -10,6 +10,7 @@ import cookieParser from 'cookie-parser';
 import session from 'express-session';
 import ConnectMongoDB from 'connect-mongodb-session';
 import { allowedOrigins, isProduction, mongoUrl, sessionSecret } from './libs/env';
+import { uploadRoot } from './libs/upload-paths';
 
 const MongoDBStore = ConnectMongoDB(session);
 const store = new MongoDBStore({
@@ -34,8 +35,8 @@ app.use(cors({
     allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 
+app.use("/uploads", express.static(uploadRoot));
 app.use(express.static(path.join(__dirname, "public")));
-app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 app.use(express.urlencoded({extended: true}));
 app.use(express.json());
 app.use(morgan(MORGAN_FORMAT));

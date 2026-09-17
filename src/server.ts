@@ -1,6 +1,9 @@
 import { mongoUrl, port } from './libs/env';
+import { initializeUploads } from './libs/upload-init';
 import mongoose from 'mongoose';
 import app from './app';
+
+initializeUploads();
 
 mongoose
     .connect(mongoUrl, {})

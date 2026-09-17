@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
-import path from "path";
 import { T } from "../libs/types/common";
+import { toPublicUploadPath } from "../libs/upload-paths";
 import MemberService from "../service.models/Member.service";
 import { AdminRequest, LoginInput, MemberInput } from "../libs/types/member";
 import { MemberType } from "../libs/enums/member.enum";
@@ -43,9 +43,7 @@ adminController.processSignup = async (req: AdminRequest, res: Response) => {
       if(!file) throw new Errors (HttpCode.BAD_REQUEST,Message.SOMETHING_WENT_WRONG);
       
       const newMember: MemberInput = req.body;
-      const uploadsRoot = path.join(process.cwd(), "uploads");
-      const rel = path.relative(uploadsRoot, file.path).replace(/\\/g, "/");
-      newMember.memberImage = "/uploads/" + rel;
+      newMember.memberImage = toPublicUploadPath(file.path);
       newMember.memberType = MemberType.ADMIN;
       const result = await memberService.processSignup(newMember);
       //SESSIONS AUTHENTICATION

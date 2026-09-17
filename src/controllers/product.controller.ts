@@ -1,6 +1,6 @@
 import  {Request,Response} from "express";
-import path from "path";
 import { T } from "../libs/types/common";
+import { toPublicUploadPath } from "../libs/upload-paths";
 import Errors, { HttpCode, Message } from "../libs/error";
 import ProductService from "../service.models/Product.service";
 import { AdminRequest, ExtendedRequest } from "../libs/types/member";
@@ -136,11 +136,7 @@ productController.createNewProduct = async (req: AdminRequest, res: Response) =>
 
     console.log("productCategory:", data.productCategory);
 
-    const uploadsRoot = path.join(process.cwd(), "uploads");
-    data.productImages = req.files.map((ele) => {
-      const rel = path.relative(uploadsRoot, ele.path).replace(/\\/g, "/");
-      return "/uploads/" + rel;
-    });
+    data.productImages = req.files.map((ele) => toPublicUploadPath(ele.path));
 
     console.log("final data:", data);
 
@@ -202,12 +198,7 @@ productController.updateChosenProduct = async (req: Request, res: Response) => {
 
       const files = (req as Request & { files?: Express.Multer.File[] }).files;
       if (files?.length) {
-        const uploadsRoot = path.join(process.cwd(), "uploads");
-
-        const newUrls = files.map((ele) => {
-          const rel = path.relative(uploadsRoot, ele.path).replace(/\\/g, "/");
-          return "/uploads/" + rel;
-        });
+        const newUrls = files.map((ele) => toPublicUploadPath(ele.path));
 
         images = [...images, ...newUrls].slice(0, 5);
       }
