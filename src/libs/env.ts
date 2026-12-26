@@ -31,9 +31,17 @@ export const mongoUrl = process.env.MONGO_URL!;
 export const sessionSecret = process.env.SESSION_SECRET!;
 export const port = Number(process.env.PORT) || 3003;
 export const clientUrl = process.env.CLIENT_URL ?? 'http://localhost:3000';
+/** Optional: public origin of this backend, which serves the EJS admin pages at /admin */
+export const adminUrl = process.env.ADMIN_URL ?? '';
 
 const LOCAL_DEV_ORIGINS = ['http://localhost:3000', 'http://127.0.0.1:3000'];
 
+function normalizeOrigin(value: string): string {
+    return value.trim().replace(/\/+$/, '');
+}
+
+const configuredOrigins = [clientUrl, adminUrl].map(normalizeOrigin).filter(Boolean);
+
 export const allowedOrigins: string[] = isProduction
-    ? [clientUrl]
-    : [clientUrl, ...LOCAL_DEV_ORIGINS];
+    ? configuredOrigins
+    : [...configuredOrigins, ...LOCAL_DEV_ORIGINS];

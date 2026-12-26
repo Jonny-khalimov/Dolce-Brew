@@ -28,6 +28,7 @@ app.use(cors({
             callback(null, true);
             return;
         }
+        console.warn(`CORS blocked origin: ${origin}`);
         callback(new Error('Not allowed by CORS'));
     },
     credentials: true,
