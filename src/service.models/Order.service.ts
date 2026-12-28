@@ -1,6 +1,7 @@
 import { ObjectId } from "mongoose";
 import OrderItemModel from "../schema.models/OrderItem.model";
 import OrderModel from "../schema.models/Order.model";
+import ProductModel from "../schema.models/Product.model";
 import MemberService from "./Member.service";
 import { Member } from "../libs/types/member";
 import { OrderInquiry, OrderItemInput, OrderUpdateInput } from "../libs/types/order";
@@ -10,16 +11,19 @@ import Errors from "../libs/error";
 import { HttpCode } from "../libs/error";
 import { Message } from "../libs/error";
 import { OrderStatus } from "../libs/enums/order.enum";
+import { ProductStatus } from "../libs/enums/product.enum";
 
 class OrderService {
     
     private readonly orderModel;
     private readonly orderItemModel;
+    private readonly productModel;
     private readonly memberService;
    
     constructor() {
         this.orderModel = OrderModel;
         this.orderItemModel = OrderItemModel;
+        this.productModel = ProductModel;
         this.memberService = new MemberService();
     }
 
@@ -30,13 +34,14 @@ class OrderService {
   ): Promise<Order> {
     const memberId = shapeIntoMongooseObjectId(member._id);
 
-    const amount = input.reduce((accumulator: number, item: OrderItemInput) => {
-      return accumulator + item.itemPrice * item.itemQuantity; 
-    }, 0);
-    const delivery = amount < 100 ? 5 : 0; 
-    console.log("values", amount, delivery);
-
     try {
+      const items = await this.priceItems(input);
+      const amount = items.reduce(
+        (accumulator, item) => accumulator + item.itemPrice * item.itemQuantity,
+        0,
+      );
+      const delivery = amount < 100 ? 5 : 0;
+
       const newOrder: Order = await this.orderModel.create({
         orderTotal: amount + delivery,
         orderDelivery: delivery,
@@ -45,14 +50,42 @@ class OrderService {
 
       const orderId = newOrder._id;
       console.log("newOrder", newOrder._id);
-      await this.recordOrderItem(orderId, input);
-      // TODO: create order items
+      await this.recordOrderItem(orderId, items);
       return newOrder;
     } catch (err) {
       console.log("Error, model:createOrder", err);
       throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
     }
   }
+  /**
+   * Prices come from the database, never from the request: a customer can edit the request.
+   * The shop sells every product at the price of its first size, the same one the menu shows.
+   */
+  private async priceItems(input: OrderItemInput[]): Promise<OrderItemInput[]> {
+    if (!Array.isArray(input) || input.length === 0) {
+      throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
+    }
+
+    const products = await this.productModel
+      .find({
+        _id: { $in: input.map((item) => shapeIntoMongooseObjectId(item.productId)) },
+        productStatus: ProductStatus.PROCESS,
+      })
+      .exec();
+    const priceById = new Map(
+      products.map((product) => [String(product._id), product.productSizes[0]?.price]),
+    );
+
+    return input.map((item) => {
+      const itemPrice = priceById.get(String(item.productId));
+      const isValidQuantity = Number.isInteger(item.itemQuantity) && item.itemQuantity > 0;
+      if (itemPrice === undefined || !isValidQuantity) {
+        throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
+      }
+      return { productId: item.productId, itemQuantity: item.itemQuantity, itemPrice };
+    });
+  }
+
 private async recordOrderItem(
   orderId: ObjectId,
   input: OrderItemInput[]
