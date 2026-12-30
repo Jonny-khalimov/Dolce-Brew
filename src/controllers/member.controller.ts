@@ -26,7 +26,7 @@ memberController.getCoffeeShop = async (req:Request, res:Response) => {
 
 memberController.signup = async (req: Request, res: Response) => {
    try {
-      console.log("signup", req.body);
+      console.log("signup");
       const input: MemberInput = req.body,
          result: Member = await memberService.signup(input),
          //TODO TOKENS
@@ -133,7 +133,7 @@ memberController.verifyAuth = async(req: ExtendedRequest, res: Response, next:Ne
     const token = req.cookies["accessToken"];
     if(token) req.member = await authService.checkAuth(token);
 
-    if(!req.member)
+    if(!req.member || !(await memberService.isActive(req.member)))
       throw new Errors(HttpCode.UNAUTHORIZED, Message.NOT_AUTHENTICATED);
 
    next();
